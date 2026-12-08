@@ -692,6 +692,7 @@ func (a *ContactsAPIService) ContactsExportPostExecute(r ContactsAPIContactsExpo
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", r.fileFormat, "form", "")
 	} else {
 		var defaultValue ExportFileFormats = "Csv"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", defaultValue, "form", "")
 		r.fileFormat = &defaultValue
 	}
 	if r.rule != nil {
@@ -712,6 +713,7 @@ func (a *ContactsAPIService) ContactsExportPostExecute(r ContactsAPIContactsExpo
 		parameterAddToHeaderOrQuery(localVarQueryParams, "compressionFormat", r.compressionFormat, "form", "")
 	} else {
 		var defaultValue CompressionFormat = "None"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compressionFormat", defaultValue, "form", "")
 		r.compressionFormat = &defaultValue
 	}
 	if r.fileName != nil {
@@ -939,7 +941,7 @@ func (r ContactsAPIContactsImportPostRequest) EncodingName(encodingName string) 
 	return r
 }
 
-// Optional url of csv to import
+// Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one.
 func (r ContactsAPIContactsImportPostRequest) FileUrl(fileUrl string) ContactsAPIContactsImportPostRequest {
 	r.fileUrl = &fileUrl
 	return r

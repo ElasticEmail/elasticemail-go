@@ -1,0 +1,24 @@
+# Files OpenAPI Generator must never create or overwrite in this SDK repo.
+# scripts/generate.py copies this file to <repo>/.openapi-generator-ignore before generating.
+# Hand-written files:
+README.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+SECURITY.md
+LICENSE
+.github/**
+.gitlab-ci.yml
+.gitignore
+examples/**
+.openapi-generator-ignore
+VERSION
+# Generator boilerplate the repos do not ship
+git_push.sh
+.travis.yml
+appveyor.yml
+# 7.27.0 names the ApiKey and SmtpCredentials constructors NewApiKey/NewSmtpCredentials, which clash
+# with the NewApiKey/NewSmtpCredentials model types (does not compile). 4.4.0 renamed them NewStd*.
+model_api_key.go
+model_smtp_credentials.go
+docs/ApiKey.md
+docs/SmtpCredentials.md

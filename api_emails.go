@@ -264,60 +264,70 @@ func (a *EmailsAPIService) EmailsByTransactionidStatusGetExecute(r EmailsAPIEmai
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showFailed", r.showFailed, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showFailed", defaultValue, "form", "")
 		r.showFailed = &defaultValue
 	}
 	if r.showSent != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showSent", r.showSent, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showSent", defaultValue, "form", "")
 		r.showSent = &defaultValue
 	}
 	if r.showDelivered != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showDelivered", r.showDelivered, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showDelivered", defaultValue, "form", "")
 		r.showDelivered = &defaultValue
 	}
 	if r.showPending != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showPending", r.showPending, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showPending", defaultValue, "form", "")
 		r.showPending = &defaultValue
 	}
 	if r.showOpened != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showOpened", r.showOpened, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showOpened", defaultValue, "form", "")
 		r.showOpened = &defaultValue
 	}
 	if r.showClicked != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showClicked", r.showClicked, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showClicked", defaultValue, "form", "")
 		r.showClicked = &defaultValue
 	}
 	if r.showAbuse != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showAbuse", r.showAbuse, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showAbuse", defaultValue, "form", "")
 		r.showAbuse = &defaultValue
 	}
 	if r.showUnsubscribed != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showUnsubscribed", r.showUnsubscribed, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showUnsubscribed", defaultValue, "form", "")
 		r.showUnsubscribed = &defaultValue
 	}
 	if r.showErrors != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showErrors", r.showErrors, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showErrors", defaultValue, "form", "")
 		r.showErrors = &defaultValue
 	}
 	if r.showMessageIDs != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "showMessageIDs", r.showMessageIDs, "form", "")
 	} else {
 		var defaultValue bool = false
+		parameterAddToHeaderOrQuery(localVarQueryParams, "showMessageIDs", defaultValue, "form", "")
 		r.showMessageIDs = &defaultValue
 	}
 	// to determine the Content-Type header
