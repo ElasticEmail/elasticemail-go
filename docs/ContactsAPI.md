@@ -33,7 +33,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -101,7 +101,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -171,7 +171,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -243,7 +243,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -307,7 +307,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -377,7 +377,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -451,7 +451,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -519,13 +519,13 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
 	listName := "listName_example" // string | Name of an existing list to add these contacts to (optional)
 	encodingName := "encodingName_example" // string | In what encoding the file is uploaded (optional)
-	fileUrl := "fileUrl_example" // string | Optional url of csv to import (optional)
+	fileUrl := "fileUrl_example" // string | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. (optional)
 	file := os.NewFile(1234, "some_file") // *os.File |  (optional)
 
 	configuration := openapiclient.NewConfiguration()
@@ -551,7 +551,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **listName** | **string** | Name of an existing list to add these contacts to | 
  **encodingName** | **string** | In what encoding the file is uploaded | 
- **fileUrl** | **string** | Optional url of csv to import | 
+ **fileUrl** | **string** | Optional http or https URL of a CSV file to import. It must lead to a public internet address, not a private, loopback or other internal one. | 
  **file** | ***os.File** |  | 
 
 ### Return type
@@ -589,7 +589,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {

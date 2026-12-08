@@ -29,7 +29,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -97,7 +97,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -167,7 +167,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -237,7 +237,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {
@@ -305,7 +305,7 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go"
+	openapiclient "github.com/elasticemail/elasticemail-go/v4"
 )
 
 func main() {

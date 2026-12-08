@@ -119,6 +119,7 @@ func (a *EventsAPIService) EventsByTransactionidGetExecute(r EventsAPIEventsByTr
 		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", r.orderBy, "form", "")
 	} else {
 		var defaultValue EventsOrderBy = "DateDescending"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", defaultValue, "form", "")
 		r.orderBy = &defaultValue
 	}
 	if r.limit != nil {
@@ -307,12 +308,14 @@ func (a *EventsAPIService) EventsChannelsByNameExportPostExecute(r EventsAPIEven
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", r.fileFormat, "form", "")
 	} else {
 		var defaultValue ExportFileFormats = "Csv"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", defaultValue, "form", "")
 		r.fileFormat = &defaultValue
 	}
 	if r.compressionFormat != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "compressionFormat", r.compressionFormat, "form", "")
 	} else {
 		var defaultValue CompressionFormat = "None"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compressionFormat", defaultValue, "form", "")
 		r.compressionFormat = &defaultValue
 	}
 	if r.fileName != nil {
@@ -497,6 +500,7 @@ func (a *EventsAPIService) EventsChannelsByNameGetExecute(r EventsAPIEventsChann
 		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", r.orderBy, "form", "")
 	} else {
 		var defaultValue EventsOrderBy = "DateDescending"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", defaultValue, "form", "")
 		r.orderBy = &defaultValue
 	}
 	if r.limit != nil {
@@ -915,12 +919,14 @@ func (a *EventsAPIService) EventsExportPostExecute(r EventsAPIEventsExportPostRe
 		parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", r.fileFormat, "form", "")
 	} else {
 		var defaultValue ExportFileFormats = "Csv"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "fileFormat", defaultValue, "form", "")
 		r.fileFormat = &defaultValue
 	}
 	if r.compressionFormat != nil {
 		parameterAddToHeaderOrQuery(localVarQueryParams, "compressionFormat", r.compressionFormat, "form", "")
 	} else {
 		var defaultValue CompressionFormat = "None"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "compressionFormat", defaultValue, "form", "")
 		r.compressionFormat = &defaultValue
 	}
 	if r.fileName != nil {
@@ -1101,6 +1107,7 @@ func (a *EventsAPIService) EventsGetExecute(r EventsAPIEventsGetRequest) ([]Reci
 		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", r.orderBy, "form", "")
 	} else {
 		var defaultValue EventsOrderBy = "DateDescending"
+		parameterAddToHeaderOrQuery(localVarQueryParams, "orderBy", defaultValue, "form", "")
 		r.orderBy = &defaultValue
 	}
 	if r.limit != nil {
