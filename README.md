@@ -580,7 +580,7 @@ The SDK follows the Elastic Email API v4 and uses [semantic import versioning](h
 <summary>Build details</summary>
 
 - API version: 4.0.0
-- SDK version: 4.5.1
+- SDK version: 4.5.2
 - Generator version: 7.27.0
 - Build package: `org.openapitools.codegen.languages.GoClientCodegen`
 
