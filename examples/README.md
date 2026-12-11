@@ -6,7 +6,7 @@ Small, runnable programs for the Elastic Email Go library. Each one calls a sing
 
 - Go 1.18 or later
 - An Elastic Email API key. Create one in your [API settings](https://app.elasticemail.com/marketing/settings/new/manage-api) with the access level listed for the example.
-- For the send examples, a sender address on a domain you've [verified in your account](https://help.elasticemail.com/en/articles/4934400-how-to-verify-your-domain).
+- For the send examples, a sender address on a domain you've [verified in your account](https://docs.elasticemail.com/docs/verify-domain).
 
 ## Set your API key
 

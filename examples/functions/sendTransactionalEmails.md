@@ -81,7 +81,7 @@ Create an idempotency key for this send. If the call times out, retry with the s
 key := newIdempotencyKey()
 ```
 
-Call `EmailsAPI.EmailsTransactionalPost` and print the TransactionID, MessageID and the key.
+Call `EmailsAPI.EmailsTransactionalPost` and print the TransactionID and the key.
 
 ```go
 result, httpRes, err := client.EmailsAPI.EmailsTransactionalPost(ctx).
@@ -91,8 +91,8 @@ result, httpRes, err := client.EmailsAPI.EmailsTransactionalPost(ctx).
 if err != nil {
 	fail(err, httpRes)
 }
-fmt.Printf("Sent. TransactionID: %s, MessageID: %s, Idempotency-Key: %s\n",
-	result.GetTransactionID(), result.GetMessageID(), key)
+fmt.Println("Email sent. TransactionID:", result.GetTransactionID())
+fmt.Println("Idempotency-Key:", key)
 ```
 
 `fail` prints the error message Elastic Email returned (or the network error) and exits. `newIdempotencyKey` builds a random UUID with `crypto/rand` from the standard library, so the example needs no extra packages.
@@ -158,8 +158,8 @@ func main() {
 	if err != nil {
 		fail(err, httpRes)
 	}
-	fmt.Printf("Sent. TransactionID: %s, MessageID: %s, Idempotency-Key: %s\n",
-		result.GetTransactionID(), result.GetMessageID(), key)
+	fmt.Println("Email sent. TransactionID:", result.GetTransactionID())
+	fmt.Println("Idempotency-Key:", key)
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
