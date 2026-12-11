@@ -57,8 +57,8 @@ func main() {
 	if err != nil {
 		fail(err, httpRes)
 	}
-	fmt.Printf("Sent. TransactionID: %s, MessageID: %s, Idempotency-Key: %s\n",
-		result.GetTransactionID(), result.GetMessageID(), key)
+	fmt.Println("Email sent. TransactionID:", result.GetTransactionID())
+	fmt.Println("Idempotency-Key:", key)
 	// README:END quickstart
 }
 

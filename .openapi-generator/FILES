@@ -252,6 +252,4 @@ model_webhook_create_payload.go
 model_webhook_delivery_method.go
 model_webhook_update_payload.go
 response.go
-test/api_account_test.go
-test/api_accounts_test.go
 utils.go
