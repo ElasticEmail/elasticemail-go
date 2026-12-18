@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Tag to publish, e.g. v4.5.0"
+        description: "Tag to publish, e.g. v5.0.0"
         required: true
         type: string
 
@@ -35,7 +35,7 @@ jobs:
       - name: Check the tag
         run: |
           if ! [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "::error::'$TAG' is not a release tag (expected e.g. v4.5.0)"
+            echo "::error::'$TAG' is not a release tag (expected e.g. v5.0.0)"
             exit 1
           fi
 
@@ -56,15 +56,15 @@ jobs:
 
       - name: Fetch the tag through the Go module proxy
         run: |
-          url="https://proxy.golang.org/github.com/elasticemail/elasticemail-go/v4/@v/$TAG.info"
+          url="https://proxy.golang.org/github.com/elasticemail/elasticemail-go/v5/@v/$TAG.info"
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
             if curl -sSf "$url"; then
               echo
-              echo "proxy.golang.org has github.com/elasticemail/elasticemail-go/v4@$TAG"
+              echo "proxy.golang.org has github.com/elasticemail/elasticemail-go/v5@$TAG"
               exit 0
             fi
             echo "attempt $attempt: not there yet"
             sleep 30
           done
-          echo "::error::proxy.golang.org did not return $TAG. Check that go.mod says module github.com/elasticemail/elasticemail-go/v4."
+          echo "::error::proxy.golang.org did not return $TAG. Check that go.mod says module github.com/elasticemail/elasticemail-go/v5."
           exit 1
