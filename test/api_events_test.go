@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_EventsAPIService(t *testing.T) {
@@ -26,9 +26,9 @@ func Test_ElasticEmail_EventsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var transactionid string
+		var transactionId string
 
-		resp, httpRes, err := apiClient.EventsAPI.EventsByTransactionidGet(context.Background(), transactionid).Execute()
+		resp, httpRes, err := apiClient.EventsAPI.EventsByTransactionidGet(context.Background(), transactionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -109,6 +109,20 @@ func Test_ElasticEmail_EventsAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.EventsAPI.EventsGet(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EventsAPIService EventsMessagesByMsgidGet", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var msgid string
+
+		resp, httpRes, err := apiClient.EventsAPI.EventsMessagesByMsgidGet(context.Background(), msgid).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

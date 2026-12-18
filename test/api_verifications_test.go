@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_VerificationsAPIService(t *testing.T) {
@@ -28,9 +28,10 @@ func Test_ElasticEmail_VerificationsAPIService(t *testing.T) {
 
 		var email string
 
-		httpRes, err := apiClient.VerificationsAPI.VerificationsByEmailDelete(context.Background(), email).Execute()
+		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsByEmailDelete(context.Background(), email).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -69,20 +70,7 @@ func Test_ElasticEmail_VerificationsAPIService(t *testing.T) {
 
 		var id string
 
-		httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdDelete(context.Background(), id).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test VerificationsAPIService VerificationsFilesByIdResultDownloadGet", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var id string
-
-		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdResultDownloadGet(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdDelete(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -90,13 +78,13 @@ func Test_ElasticEmail_VerificationsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VerificationsAPIService VerificationsFilesByIdResultGet", func(t *testing.T) {
+	t.Run("Test VerificationsAPIService VerificationsFilesByIdDownloadGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var id string
 
-		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdResultGet(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdDownloadGet(context.Background(), id).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -104,15 +92,56 @@ func Test_ElasticEmail_VerificationsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test VerificationsAPIService VerificationsFilesByIdVerificationPost", func(t *testing.T) {
+	t.Run("Test VerificationsAPIService VerificationsFilesByIdGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var id string
 
-		httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdVerificationPost(context.Background(), id).Execute()
+		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdGet(context.Background(), id).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VerificationsAPIService VerificationsFilesByIdResultsGet", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdResultsGet(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VerificationsAPIService VerificationsFilesByIdStartPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var id string
+
+		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesByIdStartPost(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test VerificationsAPIService VerificationsFilesGet", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesGet(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -122,18 +151,6 @@ func Test_ElasticEmail_VerificationsAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesPost(context.Background()).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test VerificationsAPIService VerificationsFilesResultGet", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		resp, httpRes, err := apiClient.VerificationsAPI.VerificationsFilesResultGet(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

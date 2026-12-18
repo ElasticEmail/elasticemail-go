@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_ContactsAPIService(t *testing.T) {
@@ -28,9 +28,10 @@ func Test_ElasticEmail_ContactsAPIService(t *testing.T) {
 
 		var email string
 
-		httpRes, err := apiClient.ContactsAPI.ContactsByEmailDelete(context.Background(), email).Execute()
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsByEmailDelete(context.Background(), email).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -49,13 +50,39 @@ func Test_ElasticEmail_ContactsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ContactsAPIService ContactsByEmailPut", func(t *testing.T) {
+	t.Run("Test ContactsAPIService ContactsByEmailHistoryGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var email string
 
-		resp, httpRes, err := apiClient.ContactsAPI.ContactsByEmailPut(context.Background(), email).Execute()
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsByEmailHistoryGet(context.Background(), email).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContactsAPIService ContactsByEmailPatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var email string
+
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsByEmailPatch(context.Background(), email).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContactsAPIService ContactsDeleteByRulePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsDeleteByRulePost(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -67,9 +94,22 @@ func Test_ElasticEmail_ContactsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		httpRes, err := apiClient.ContactsAPI.ContactsDeletePost(context.Background()).Execute()
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsDeletePost(context.Background()).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContactsAPIService ContactsExportAllPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsExportAllPost(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -81,6 +121,18 @@ func Test_ElasticEmail_ContactsAPIService(t *testing.T) {
 		var id string
 
 		resp, httpRes, err := apiClient.ContactsAPI.ContactsExportByIdStatusGet(context.Background(), id).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ContactsAPIService ContactsExportByRulePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsExportByRulePost(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -112,13 +164,26 @@ func Test_ElasticEmail_ContactsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test ContactsAPIService ContactsImportFromUrlPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsImportFromUrlPost(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ContactsAPIService ContactsImportPost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		httpRes, err := apiClient.ContactsAPI.ContactsImportPost(context.Background()).Execute()
+		resp, httpRes, err := apiClient.ContactsAPI.ContactsImportPost(context.Background()).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

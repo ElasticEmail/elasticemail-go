@@ -4,14 +4,14 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**DeliveryOptimization** | Pointer to [**DeliveryOptimizationType**](DeliveryOptimizationType.md) |  | [optional] [default to DELIVERYOPTIMIZATIONTYPE_NONE]
-**TrackOpens** | Pointer to **NullableBool** | Should the opens be tracked? If no value has been provided, Account&#39;s default setting will be used. | [optional] 
-**TrackClicks** | Pointer to **NullableBool** | Should the clicks be tracked? If no value has been provided, Account&#39;s default setting will be used. | [optional] 
-**ScheduleFor** | Pointer to **NullableTime** | Date when this Campaign is scheduled to be sent on | [optional] 
-**TriggerFrequency** | Pointer to **float64** | How often (in minutes) to send the campaign | [optional] 
-**TriggerCount** | Pointer to **int32** | How many times send the campaign | [optional] 
-**SplitOptions** | Pointer to [**SplitOptions**](SplitOptions.md) |  | [optional] 
-**SendAtLocalTime** | Pointer to **NullableBool** | Send email at local time of contact. | [optional] 
+**DeliveryOptimization** | Pointer to [**CampaignDeliveryOptimization**](CampaignDeliveryOptimization.md) |  | [optional] 
+**TrackOpens** | Pointer to **NullableBool** | Whether open tracking is enabled. Null uses the account default. | [optional] 
+**TrackClicks** | Pointer to **NullableBool** | Whether click tracking is enabled. Null uses the account default. | [optional] 
+**ScheduleFor** | Pointer to **NullableTime** | UTC date and time to send this campaign, when scheduled. | [optional] 
+**TriggerFrequency** | Pointer to **NullableFloat64** | Minutes between recurring sends. Defaults to 0 when omitted. | [optional] 
+**TriggerCount** | Pointer to **NullableInt32** | Number of recurring sends. Defaults to 1 when omitted. | [optional] 
+**SplitOptions** | Pointer to [**CampaignSplitOptions**](CampaignSplitOptions.md) |  | [optional] 
+**SendAtLocalTime** | Pointer to **NullableBool** | Whether each recipient receives the email at its local time. | [optional] 
 
 ## Methods
 
@@ -34,20 +34,20 @@ but it doesn't guarantee that properties required by API are set
 
 ### GetDeliveryOptimization
 
-`func (o *CampaignOptions) GetDeliveryOptimization() DeliveryOptimizationType`
+`func (o *CampaignOptions) GetDeliveryOptimization() CampaignDeliveryOptimization`
 
 GetDeliveryOptimization returns the DeliveryOptimization field if non-nil, zero value otherwise.
 
 ### GetDeliveryOptimizationOk
 
-`func (o *CampaignOptions) GetDeliveryOptimizationOk() (*DeliveryOptimizationType, bool)`
+`func (o *CampaignOptions) GetDeliveryOptimizationOk() (*CampaignDeliveryOptimization, bool)`
 
 GetDeliveryOptimizationOk returns a tuple with the DeliveryOptimization field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetDeliveryOptimization
 
-`func (o *CampaignOptions) SetDeliveryOptimization(v DeliveryOptimizationType)`
+`func (o *CampaignOptions) SetDeliveryOptimization(v CampaignDeliveryOptimization)`
 
 SetDeliveryOptimization sets DeliveryOptimization field to given value.
 
@@ -187,6 +187,16 @@ SetTriggerFrequency sets TriggerFrequency field to given value.
 
 HasTriggerFrequency returns a boolean if a field has been set.
 
+### SetTriggerFrequencyNil
+
+`func (o *CampaignOptions) SetTriggerFrequencyNil(b bool)`
+
+ SetTriggerFrequencyNil sets the value for TriggerFrequency to be an explicit nil
+
+### UnsetTriggerFrequency
+`func (o *CampaignOptions) UnsetTriggerFrequency()`
+
+UnsetTriggerFrequency ensures that no value is present for TriggerFrequency, not even an explicit nil
 ### GetTriggerCount
 
 `func (o *CampaignOptions) GetTriggerCount() int32`
@@ -212,22 +222,32 @@ SetTriggerCount sets TriggerCount field to given value.
 
 HasTriggerCount returns a boolean if a field has been set.
 
+### SetTriggerCountNil
+
+`func (o *CampaignOptions) SetTriggerCountNil(b bool)`
+
+ SetTriggerCountNil sets the value for TriggerCount to be an explicit nil
+
+### UnsetTriggerCount
+`func (o *CampaignOptions) UnsetTriggerCount()`
+
+UnsetTriggerCount ensures that no value is present for TriggerCount, not even an explicit nil
 ### GetSplitOptions
 
-`func (o *CampaignOptions) GetSplitOptions() SplitOptions`
+`func (o *CampaignOptions) GetSplitOptions() CampaignSplitOptions`
 
 GetSplitOptions returns the SplitOptions field if non-nil, zero value otherwise.
 
 ### GetSplitOptionsOk
 
-`func (o *CampaignOptions) GetSplitOptionsOk() (*SplitOptions, bool)`
+`func (o *CampaignOptions) GetSplitOptionsOk() (*CampaignSplitOptions, bool)`
 
 GetSplitOptionsOk returns a tuple with the SplitOptions field if it's non-nil, zero value otherwise
 and a boolean to check if the value has been set.
 
 ### SetSplitOptions
 
-`func (o *CampaignOptions) SetSplitOptions(v SplitOptions)`
+`func (o *CampaignOptions) SetSplitOptions(v CampaignSplitOptions)`
 
 SetSplitOptions sets SplitOptions field to given value.
 

@@ -3,7 +3,7 @@ Elastic Email REST API
 
 This API is based on the REST API architecture, allowing the user to easily manage their data with this resource-based approach.    Every API call is established on which specific request type (GET, POST, PUT, DELETE) will be used.    The API has a limit of 20 concurrent connections and a hard timeout of 600 seconds per request.    To start using this API, you will need your Access Token (available <a target='_blank' href='https://app.elasticemail.com/marketing/settings/new/manage-api'>here</a>). Remember to keep it safe. Required access levels are listed in the given request’s description.    Downloadable library clients can be found in our Github repository <a target='_blank' href='https://github.com/ElasticEmail?tab=repositories&q=%22rest+api%22+in%3Areadme'>here</a>
 
-API version: 4.0.0
+API version: 5.0.0
 Contact: support@elasticemail.com
 */
 
@@ -19,21 +19,21 @@ import (
 // checks if the CampaignOptions type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CampaignOptions{}
 
-// CampaignOptions Different send options for a Campaign
+// CampaignOptions Scheduling, tracking and split-test options for a campaign.
 type CampaignOptions struct {
-	DeliveryOptimization *DeliveryOptimizationType `json:"DeliveryOptimization,omitempty"`
-	// Should the opens be tracked? If no value has been provided, Account's default setting will be used.
+	DeliveryOptimization *CampaignDeliveryOptimization `json:"DeliveryOptimization,omitempty"`
+	// Whether open tracking is enabled. Null uses the account default.
 	TrackOpens NullableBool `json:"TrackOpens,omitempty"`
-	// Should the clicks be tracked? If no value has been provided, Account's default setting will be used.
+	// Whether click tracking is enabled. Null uses the account default.
 	TrackClicks NullableBool `json:"TrackClicks,omitempty"`
-	// Date when this Campaign is scheduled to be sent on
+	// UTC date and time to send this campaign, when scheduled.
 	ScheduleFor NullableTime `json:"ScheduleFor,omitempty"`
-	// How often (in minutes) to send the campaign
-	TriggerFrequency *float64 `json:"TriggerFrequency,omitempty"`
-	// How many times send the campaign
-	TriggerCount *int32 `json:"TriggerCount,omitempty"`
-	SplitOptions *SplitOptions `json:"SplitOptions,omitempty"`
-	// Send email at local time of contact.
+	// Minutes between recurring sends. Defaults to 0 when omitted.
+	TriggerFrequency NullableFloat64 `json:"TriggerFrequency,omitempty"`
+	// Number of recurring sends. Defaults to 1 when omitted.
+	TriggerCount NullableInt32 `json:"TriggerCount,omitempty"`
+	SplitOptions *CampaignSplitOptions `json:"SplitOptions,omitempty"`
+	// Whether each recipient receives the email at its local time.
 	SendAtLocalTime NullableBool `json:"SendAtLocalTime,omitempty"`
 }
 
@@ -43,8 +43,6 @@ type CampaignOptions struct {
 // will change when the set of required properties is changed
 func NewCampaignOptions() *CampaignOptions {
 	this := CampaignOptions{}
-	var deliveryOptimization DeliveryOptimizationType = DELIVERYOPTIMIZATIONTYPE_NONE
-	this.DeliveryOptimization = &deliveryOptimization
 	return &this
 }
 
@@ -53,15 +51,13 @@ func NewCampaignOptions() *CampaignOptions {
 // but it doesn't guarantee that properties required by API are set
 func NewCampaignOptionsWithDefaults() *CampaignOptions {
 	this := CampaignOptions{}
-	var deliveryOptimization DeliveryOptimizationType = DELIVERYOPTIMIZATIONTYPE_NONE
-	this.DeliveryOptimization = &deliveryOptimization
 	return &this
 }
 
 // GetDeliveryOptimization returns the DeliveryOptimization field value if set, zero value otherwise.
-func (o *CampaignOptions) GetDeliveryOptimization() DeliveryOptimizationType {
+func (o *CampaignOptions) GetDeliveryOptimization() CampaignDeliveryOptimization {
 	if o == nil || IsNil(o.DeliveryOptimization) {
-		var ret DeliveryOptimizationType
+		var ret CampaignDeliveryOptimization
 		return ret
 	}
 	return *o.DeliveryOptimization
@@ -69,7 +65,7 @@ func (o *CampaignOptions) GetDeliveryOptimization() DeliveryOptimizationType {
 
 // GetDeliveryOptimizationOk returns a tuple with the DeliveryOptimization field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CampaignOptions) GetDeliveryOptimizationOk() (*DeliveryOptimizationType, bool) {
+func (o *CampaignOptions) GetDeliveryOptimizationOk() (*CampaignDeliveryOptimization, bool) {
 	if o == nil || IsNil(o.DeliveryOptimization) {
 		return nil, false
 	}
@@ -85,8 +81,8 @@ func (o *CampaignOptions) HasDeliveryOptimization() bool {
 	return false
 }
 
-// SetDeliveryOptimization gets a reference to the given DeliveryOptimizationType and assigns it to the DeliveryOptimization field.
-func (o *CampaignOptions) SetDeliveryOptimization(v DeliveryOptimizationType) {
+// SetDeliveryOptimization gets a reference to the given CampaignDeliveryOptimization and assigns it to the DeliveryOptimization field.
+func (o *CampaignOptions) SetDeliveryOptimization(v CampaignDeliveryOptimization) {
 	o.DeliveryOptimization = &v
 }
 
@@ -216,74 +212,94 @@ func (o *CampaignOptions) UnsetScheduleFor() {
 	o.ScheduleFor.Unset()
 }
 
-// GetTriggerFrequency returns the TriggerFrequency field value if set, zero value otherwise.
+// GetTriggerFrequency returns the TriggerFrequency field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignOptions) GetTriggerFrequency() float64 {
-	if o == nil || IsNil(o.TriggerFrequency) {
+	if o == nil || IsNil(o.TriggerFrequency.Get()) {
 		var ret float64
 		return ret
 	}
-	return *o.TriggerFrequency
+	return *o.TriggerFrequency.Get()
 }
 
 // GetTriggerFrequencyOk returns a tuple with the TriggerFrequency field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignOptions) GetTriggerFrequencyOk() (*float64, bool) {
-	if o == nil || IsNil(o.TriggerFrequency) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TriggerFrequency, true
+	return o.TriggerFrequency.Get(), o.TriggerFrequency.IsSet()
 }
 
 // HasTriggerFrequency returns a boolean if a field has been set.
 func (o *CampaignOptions) HasTriggerFrequency() bool {
-	if o != nil && !IsNil(o.TriggerFrequency) {
+	if o != nil && o.TriggerFrequency.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTriggerFrequency gets a reference to the given float64 and assigns it to the TriggerFrequency field.
+// SetTriggerFrequency gets a reference to the given NullableFloat64 and assigns it to the TriggerFrequency field.
 func (o *CampaignOptions) SetTriggerFrequency(v float64) {
-	o.TriggerFrequency = &v
+	o.TriggerFrequency.Set(&v)
+}
+// SetTriggerFrequencyNil sets the value for TriggerFrequency to be an explicit nil
+func (o *CampaignOptions) SetTriggerFrequencyNil() {
+	o.TriggerFrequency.Set(nil)
 }
 
-// GetTriggerCount returns the TriggerCount field value if set, zero value otherwise.
+// UnsetTriggerFrequency ensures that no value is present for TriggerFrequency, not even an explicit nil
+func (o *CampaignOptions) UnsetTriggerFrequency() {
+	o.TriggerFrequency.Unset()
+}
+
+// GetTriggerCount returns the TriggerCount field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CampaignOptions) GetTriggerCount() int32 {
-	if o == nil || IsNil(o.TriggerCount) {
+	if o == nil || IsNil(o.TriggerCount.Get()) {
 		var ret int32
 		return ret
 	}
-	return *o.TriggerCount
+	return *o.TriggerCount.Get()
 }
 
 // GetTriggerCountOk returns a tuple with the TriggerCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *CampaignOptions) GetTriggerCountOk() (*int32, bool) {
-	if o == nil || IsNil(o.TriggerCount) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TriggerCount, true
+	return o.TriggerCount.Get(), o.TriggerCount.IsSet()
 }
 
 // HasTriggerCount returns a boolean if a field has been set.
 func (o *CampaignOptions) HasTriggerCount() bool {
-	if o != nil && !IsNil(o.TriggerCount) {
+	if o != nil && o.TriggerCount.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetTriggerCount gets a reference to the given int32 and assigns it to the TriggerCount field.
+// SetTriggerCount gets a reference to the given NullableInt32 and assigns it to the TriggerCount field.
 func (o *CampaignOptions) SetTriggerCount(v int32) {
-	o.TriggerCount = &v
+	o.TriggerCount.Set(&v)
+}
+// SetTriggerCountNil sets the value for TriggerCount to be an explicit nil
+func (o *CampaignOptions) SetTriggerCountNil() {
+	o.TriggerCount.Set(nil)
+}
+
+// UnsetTriggerCount ensures that no value is present for TriggerCount, not even an explicit nil
+func (o *CampaignOptions) UnsetTriggerCount() {
+	o.TriggerCount.Unset()
 }
 
 // GetSplitOptions returns the SplitOptions field value if set, zero value otherwise.
-func (o *CampaignOptions) GetSplitOptions() SplitOptions {
+func (o *CampaignOptions) GetSplitOptions() CampaignSplitOptions {
 	if o == nil || IsNil(o.SplitOptions) {
-		var ret SplitOptions
+		var ret CampaignSplitOptions
 		return ret
 	}
 	return *o.SplitOptions
@@ -291,7 +307,7 @@ func (o *CampaignOptions) GetSplitOptions() SplitOptions {
 
 // GetSplitOptionsOk returns a tuple with the SplitOptions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CampaignOptions) GetSplitOptionsOk() (*SplitOptions, bool) {
+func (o *CampaignOptions) GetSplitOptionsOk() (*CampaignSplitOptions, bool) {
 	if o == nil || IsNil(o.SplitOptions) {
 		return nil, false
 	}
@@ -307,8 +323,8 @@ func (o *CampaignOptions) HasSplitOptions() bool {
 	return false
 }
 
-// SetSplitOptions gets a reference to the given SplitOptions and assigns it to the SplitOptions field.
-func (o *CampaignOptions) SetSplitOptions(v SplitOptions) {
+// SetSplitOptions gets a reference to the given CampaignSplitOptions and assigns it to the SplitOptions field.
+func (o *CampaignOptions) SetSplitOptions(v CampaignSplitOptions) {
 	o.SplitOptions = &v
 }
 
@@ -376,11 +392,11 @@ func (o CampaignOptions) ToMap() (map[string]interface{}, error) {
 	if o.ScheduleFor.IsSet() {
 		toSerialize["ScheduleFor"] = o.ScheduleFor.Get()
 	}
-	if !IsNil(o.TriggerFrequency) {
-		toSerialize["TriggerFrequency"] = o.TriggerFrequency
+	if o.TriggerFrequency.IsSet() {
+		toSerialize["TriggerFrequency"] = o.TriggerFrequency.Get()
 	}
-	if !IsNil(o.TriggerCount) {
-		toSerialize["TriggerCount"] = o.TriggerCount
+	if o.TriggerCount.IsSet() {
+		toSerialize["TriggerCount"] = o.TriggerCount.Get()
 	}
 	if !IsNil(o.SplitOptions) {
 		toSerialize["SplitOptions"] = o.SplitOptions

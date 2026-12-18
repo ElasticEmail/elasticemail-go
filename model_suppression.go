@@ -3,7 +3,7 @@ Elastic Email REST API
 
 This API is based on the REST API architecture, allowing the user to easily manage their data with this resource-based approach.    Every API call is established on which specific request type (GET, POST, PUT, DELETE) will be used.    The API has a limit of 20 concurrent connections and a hard timeout of 600 seconds per request.    To start using this API, you will need your Access Token (available <a target='_blank' href='https://app.elasticemail.com/marketing/settings/new/manage-api'>here</a>). Remember to keep it safe. Required access levels are listed in the given request’s description.    Downloadable library clients can be found in our Github repository <a target='_blank' href='https://github.com/ElasticEmail?tab=repositories&q=%22rest+api%22+in%3Areadme'>here</a>
 
-API version: 4.0.0
+API version: 5.0.0
 Contact: support@elasticemail.com
 */
 
@@ -14,29 +14,36 @@ package ElasticEmail
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the Suppression type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Suppression{}
 
-// Suppression Suppression - Email returning Hard Bounces
+// Suppression A suppressed recipient and the reason it cannot receive email.
 type Suppression struct {
-	// Proper email address.
-	Email *string `json:"Email,omitempty"`
-	// RFC error message
+	// Suppressed email address.
+	Email string `json:"Email"`
+	Type SuppressionType `json:"Type"`
+	// Explanation recorded when the address was suppressed, when available.
 	FriendlyErrorMessage *string `json:"FriendlyErrorMessage,omitempty"`
-	// SMTP Error code
+	// SMTP error code that caused a bounce, when available.
 	ErrorCode NullableInt32 `json:"ErrorCode,omitempty"`
-	// Last change date
+	// When the suppression was last changed.
 	DateUpdated NullableTime `json:"DateUpdated,omitempty"`
 }
+
+type _Suppression Suppression
 
 // NewSuppression instantiates a new Suppression object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSuppression() *Suppression {
+func NewSuppression(email string, type_ SuppressionType) *Suppression {
 	this := Suppression{}
+	this.Email = email
+	this.Type = type_
 	return &this
 }
 
@@ -48,36 +55,52 @@ func NewSuppressionWithDefaults() *Suppression {
 	return &this
 }
 
-// GetEmail returns the Email field value if set, zero value otherwise.
+// GetEmail returns the Email field value
 func (o *Suppression) GetEmail() string {
-	if o == nil || IsNil(o.Email) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Email
+
+	return o.Email
 }
 
-// GetEmailOk returns a tuple with the Email field value if set, nil otherwise
+// GetEmailOk returns a tuple with the Email field value
 // and a boolean to check if the value has been set.
 func (o *Suppression) GetEmailOk() (*string, bool) {
-	if o == nil || IsNil(o.Email) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Email, true
+	return &o.Email, true
 }
 
-// HasEmail returns a boolean if a field has been set.
-func (o *Suppression) HasEmail() bool {
-	if o != nil && !IsNil(o.Email) {
-		return true
+// SetEmail sets field value
+func (o *Suppression) SetEmail(v string) {
+	o.Email = v
+}
+
+// GetType returns the Type field value
+func (o *Suppression) GetType() SuppressionType {
+	if o == nil {
+		var ret SuppressionType
+		return ret
 	}
 
-	return false
+	return o.Type
 }
 
-// SetEmail gets a reference to the given string and assigns it to the Email field.
-func (o *Suppression) SetEmail(v string) {
-	o.Email = &v
+// GetTypeOk returns a tuple with the Type field value
+// and a boolean to check if the value has been set.
+func (o *Suppression) GetTypeOk() (*SuppressionType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Type, true
+}
+
+// SetType sets field value
+func (o *Suppression) SetType(v SuppressionType) {
+	o.Type = v
 }
 
 // GetFriendlyErrorMessage returns the FriendlyErrorMessage field value if set, zero value otherwise.
@@ -206,9 +229,8 @@ func (o Suppression) MarshalJSON() ([]byte, error) {
 
 func (o Suppression) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Email) {
-		toSerialize["Email"] = o.Email
-	}
+	toSerialize["Email"] = o.Email
+	toSerialize["Type"] = o.Type
 	if !IsNil(o.FriendlyErrorMessage) {
 		toSerialize["FriendlyErrorMessage"] = o.FriendlyErrorMessage
 	}
@@ -219,6 +241,44 @@ func (o Suppression) ToMap() (map[string]interface{}, error) {
 		toSerialize["DateUpdated"] = o.DateUpdated.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *Suppression) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"Email",
+		"Type",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varSuppression := _Suppression{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varSuppression)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Suppression(varSuppression)
+
+	return err
 }
 
 type NullableSuppression struct {

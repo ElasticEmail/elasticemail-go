@@ -4,16 +4,17 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**Email** | Pointer to **string** | Proper email address. | [optional] 
-**FriendlyErrorMessage** | Pointer to **string** | RFC error message | [optional] 
-**ErrorCode** | Pointer to **NullableInt32** | SMTP Error code | [optional] 
-**DateUpdated** | Pointer to **NullableTime** | Last change date | [optional] 
+**Email** | **string** | Suppressed email address. | 
+**Type** | [**SuppressionType**](SuppressionType.md) |  | 
+**FriendlyErrorMessage** | Pointer to **string** | Explanation recorded when the address was suppressed, when available. | [optional] 
+**ErrorCode** | Pointer to **NullableInt32** | SMTP error code that caused a bounce, when available. | [optional] 
+**DateUpdated** | Pointer to **NullableTime** | When the suppression was last changed. | [optional] 
 
 ## Methods
 
 ### NewSuppression
 
-`func NewSuppression() *Suppression`
+`func NewSuppression(email string, type_ SuppressionType, ) *Suppression`
 
 NewSuppression instantiates a new Suppression object
 This constructor will assign default values to properties that have it defined,
@@ -47,11 +48,26 @@ and a boolean to check if the value has been set.
 
 SetEmail sets Email field to given value.
 
-### HasEmail
 
-`func (o *Suppression) HasEmail() bool`
+### GetType
 
-HasEmail returns a boolean if a field has been set.
+`func (o *Suppression) GetType() SuppressionType`
+
+GetType returns the Type field if non-nil, zero value otherwise.
+
+### GetTypeOk
+
+`func (o *Suppression) GetTypeOk() (*SuppressionType, bool)`
+
+GetTypeOk returns a tuple with the Type field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetType
+
+`func (o *Suppression) SetType(v SuppressionType)`
+
+SetType sets Type field to given value.
+
 
 ### GetFriendlyErrorMessage
 

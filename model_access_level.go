@@ -3,7 +3,7 @@ Elastic Email REST API
 
 This API is based on the REST API architecture, allowing the user to easily manage their data with this resource-based approach.    Every API call is established on which specific request type (GET, POST, PUT, DELETE) will be used.    The API has a limit of 20 concurrent connections and a hard timeout of 600 seconds per request.    To start using this API, you will need your Access Token (available <a target='_blank' href='https://app.elasticemail.com/marketing/settings/new/manage-api'>here</a>). Remember to keep it safe. Required access levels are listed in the given request’s description.    Downloadable library clients can be found in our Github repository <a target='_blank' href='https://github.com/ElasticEmail?tab=repositories&q=%22rest+api%22+in%3Areadme'>here</a>
 
-API version: 4.0.0
+API version: 5.0.0
 Contact: support@elasticemail.com
 */
 
@@ -16,12 +16,11 @@ import (
 	"fmt"
 )
 
-// AccessLevel the model 'AccessLevel'
+// AccessLevel A permission an API key holds. Every v5 operation names the one it requires in x-access-level, and a key without it is refused with forbidden, naming the level. View levels allow reading a part of the account, Modify levels allow changing it (and do not include reading it). SendHttp allows sending email over the API, SendSmtp over SMTP (SMTP credentials only). ViewAccessTokens and ModifyAccessTokens allow reading and managing API keys and SMTP credentials, Security allows changing the account's password and security settings, Export allows exporting data to files. ModifyLanguage, ViewSupport, ModifySupport, ViewCustomFields, ModifySubscriptionAntiSpam and SendSMS are no longer checked by any operation; ViewDragDropEditor, ViewTemplateEditor, ViewHTMLEditor and ViewAITools are only checked by the dashboard.
 type AccessLevel string
 
 // List of AccessLevel
 const (
-	ACCESSLEVEL_NONE AccessLevel = "None"
 	ACCESSLEVEL_VIEW_ACCOUNT AccessLevel = "ViewAccount"
 	ACCESSLEVEL_VIEW_CONTACTS AccessLevel = "ViewContacts"
 	ACCESSLEVEL_VIEW_FORMS AccessLevel = "ViewForms"
@@ -86,7 +85,6 @@ const (
 
 // All allowed values of AccessLevel enum
 var AllowedAccessLevelEnumValues = []AccessLevel{
-	"None",
 	"ViewAccount",
 	"ViewContacts",
 	"ViewForms",

@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_SubAccountsAPIService(t *testing.T) {
@@ -22,29 +22,16 @@ func Test_ElasticEmail_SubAccountsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test SubAccountsAPIService SubaccountsByEmailApikeyGet", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var email string
-
-		resp, httpRes, err := apiClient.SubAccountsAPI.SubaccountsByEmailApikeyGet(context.Background(), email).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
 	t.Run("Test SubAccountsAPIService SubaccountsByEmailCreditsPatch", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var email string
 
-		httpRes, err := apiClient.SubAccountsAPI.SubaccountsByEmailCreditsPatch(context.Background(), email).Execute()
+		resp, httpRes, err := apiClient.SubAccountsAPI.SubaccountsByEmailCreditsPatch(context.Background(), email).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -55,9 +42,10 @@ func Test_ElasticEmail_SubAccountsAPIService(t *testing.T) {
 
 		var email string
 
-		httpRes, err := apiClient.SubAccountsAPI.SubaccountsByEmailDelete(context.Background(), email).Execute()
+		resp, httpRes, err := apiClient.SubAccountsAPI.SubaccountsByEmailDelete(context.Background(), email).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -76,13 +64,13 @@ func Test_ElasticEmail_SubAccountsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SubAccountsAPIService SubaccountsByEmailSettingsEmailPut", func(t *testing.T) {
+	t.Run("Test SubAccountsAPIService SubaccountsByEmailSettingsEmailPatch", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var email string
 
-		resp, httpRes, err := apiClient.SubAccountsAPI.SubaccountsByEmailSettingsEmailPut(context.Background(), email).Execute()
+		resp, httpRes, err := apiClient.SubAccountsAPI.SubaccountsByEmailSettingsEmailPatch(context.Background(), email).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

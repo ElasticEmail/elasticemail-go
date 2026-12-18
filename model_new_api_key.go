@@ -3,7 +3,7 @@ Elastic Email REST API
 
 This API is based on the REST API architecture, allowing the user to easily manage their data with this resource-based approach.    Every API call is established on which specific request type (GET, POST, PUT, DELETE) will be used.    The API has a limit of 20 concurrent connections and a hard timeout of 600 seconds per request.    To start using this API, you will need your Access Token (available <a target='_blank' href='https://app.elasticemail.com/marketing/settings/new/manage-api'>here</a>). Remember to keep it safe. Required access levels are listed in the given request’s description.    Downloadable library clients can be found in our Github repository <a target='_blank' href='https://github.com/ElasticEmail?tab=repositories&q=%22rest+api%22+in%3Areadme'>here</a>
 
-API version: 4.0.0
+API version: 5.0.0
 Contact: support@elasticemail.com
 */
 
@@ -13,36 +13,30 @@ package ElasticEmail
 
 import (
 	"encoding/json"
-	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the NewApiKey type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &NewApiKey{}
 
-// NewApiKey Newly generated ApiKey with Token
+// NewApiKey An API key just created, with its token. The token is in this response only and can never be read again.
 type NewApiKey struct {
-	// Unique token to be used in the system
-	Token *string `json:"Token,omitempty"`
-	// Access level or permission to be assigned to this ApiKey.
-	AccessLevel []AccessLevel `json:"AccessLevel,omitempty"`
-	// Name of the ApiKey.
-	Name *string `json:"Name,omitempty"`
-	// Date this ApiKey was created.
-	DateCreated *time.Time `json:"DateCreated,omitempty"`
-	// Date this ApiKey was last used.
-	LastUse NullableTime `json:"LastUse,omitempty"`
-	// Date this ApiKey expires.
-	Expires NullableTime `json:"Expires,omitempty"`
-	// Which IPs can use this ApiKey
-	RestrictAccessToIPRange []string `json:"RestrictAccessToIPRange,omitempty"`
+	// The key's secret, sent in the X-Auth-Token header to authenticate. Returned only in this response and never again: store it now. If it is lost, delete the key and create a new one.
+	Token string `json:"Token"`
+	ApiKey ApiKeyDetails `json:"ApiKey"`
 }
+
+type _NewApiKey NewApiKey
 
 // NewNewApiKey instantiates a new NewApiKey object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNewApiKey() *NewApiKey {
+func NewNewApiKey(token string, apiKey ApiKeyDetails) *NewApiKey {
 	this := NewApiKey{}
+	this.Token = token
+	this.ApiKey = apiKey
 	return &this
 }
 
@@ -54,248 +48,52 @@ func NewNewApiKeyWithDefaults() *NewApiKey {
 	return &this
 }
 
-// GetToken returns the Token field value if set, zero value otherwise.
+// GetToken returns the Token field value
 func (o *NewApiKey) GetToken() string {
-	if o == nil || IsNil(o.Token) {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Token
+
+	return o.Token
 }
 
-// GetTokenOk returns a tuple with the Token field value if set, nil otherwise
+// GetTokenOk returns a tuple with the Token field value
 // and a boolean to check if the value has been set.
 func (o *NewApiKey) GetTokenOk() (*string, bool) {
-	if o == nil || IsNil(o.Token) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Token, true
+	return &o.Token, true
 }
 
-// HasToken returns a boolean if a field has been set.
-func (o *NewApiKey) HasToken() bool {
-	if o != nil && !IsNil(o.Token) {
-		return true
-	}
-
-	return false
-}
-
-// SetToken gets a reference to the given string and assigns it to the Token field.
+// SetToken sets field value
 func (o *NewApiKey) SetToken(v string) {
-	o.Token = &v
+	o.Token = v
 }
 
-// GetAccessLevel returns the AccessLevel field value if set, zero value otherwise.
-func (o *NewApiKey) GetAccessLevel() []AccessLevel {
-	if o == nil || IsNil(o.AccessLevel) {
-		var ret []AccessLevel
+// GetApiKey returns the ApiKey field value
+func (o *NewApiKey) GetApiKey() ApiKeyDetails {
+	if o == nil {
+		var ret ApiKeyDetails
 		return ret
 	}
-	return o.AccessLevel
+
+	return o.ApiKey
 }
 
-// GetAccessLevelOk returns a tuple with the AccessLevel field value if set, nil otherwise
+// GetApiKeyOk returns a tuple with the ApiKey field value
 // and a boolean to check if the value has been set.
-func (o *NewApiKey) GetAccessLevelOk() ([]AccessLevel, bool) {
-	if o == nil || IsNil(o.AccessLevel) {
-		return nil, false
-	}
-	return o.AccessLevel, true
-}
-
-// HasAccessLevel returns a boolean if a field has been set.
-func (o *NewApiKey) HasAccessLevel() bool {
-	if o != nil && !IsNil(o.AccessLevel) {
-		return true
-	}
-
-	return false
-}
-
-// SetAccessLevel gets a reference to the given []AccessLevel and assigns it to the AccessLevel field.
-func (o *NewApiKey) SetAccessLevel(v []AccessLevel) {
-	o.AccessLevel = v
-}
-
-// GetName returns the Name field value if set, zero value otherwise.
-func (o *NewApiKey) GetName() string {
-	if o == nil || IsNil(o.Name) {
-		var ret string
-		return ret
-	}
-	return *o.Name
-}
-
-// GetNameOk returns a tuple with the Name field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *NewApiKey) GetNameOk() (*string, bool) {
-	if o == nil || IsNil(o.Name) {
-		return nil, false
-	}
-	return o.Name, true
-}
-
-// HasName returns a boolean if a field has been set.
-func (o *NewApiKey) HasName() bool {
-	if o != nil && !IsNil(o.Name) {
-		return true
-	}
-
-	return false
-}
-
-// SetName gets a reference to the given string and assigns it to the Name field.
-func (o *NewApiKey) SetName(v string) {
-	o.Name = &v
-}
-
-// GetDateCreated returns the DateCreated field value if set, zero value otherwise.
-func (o *NewApiKey) GetDateCreated() time.Time {
-	if o == nil || IsNil(o.DateCreated) {
-		var ret time.Time
-		return ret
-	}
-	return *o.DateCreated
-}
-
-// GetDateCreatedOk returns a tuple with the DateCreated field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *NewApiKey) GetDateCreatedOk() (*time.Time, bool) {
-	if o == nil || IsNil(o.DateCreated) {
-		return nil, false
-	}
-	return o.DateCreated, true
-}
-
-// HasDateCreated returns a boolean if a field has been set.
-func (o *NewApiKey) HasDateCreated() bool {
-	if o != nil && !IsNil(o.DateCreated) {
-		return true
-	}
-
-	return false
-}
-
-// SetDateCreated gets a reference to the given time.Time and assigns it to the DateCreated field.
-func (o *NewApiKey) SetDateCreated(v time.Time) {
-	o.DateCreated = &v
-}
-
-// GetLastUse returns the LastUse field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *NewApiKey) GetLastUse() time.Time {
-	if o == nil || IsNil(o.LastUse.Get()) {
-		var ret time.Time
-		return ret
-	}
-	return *o.LastUse.Get()
-}
-
-// GetLastUseOk returns a tuple with the LastUse field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *NewApiKey) GetLastUseOk() (*time.Time, bool) {
+func (o *NewApiKey) GetApiKeyOk() (*ApiKeyDetails, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.LastUse.Get(), o.LastUse.IsSet()
+	return &o.ApiKey, true
 }
 
-// HasLastUse returns a boolean if a field has been set.
-func (o *NewApiKey) HasLastUse() bool {
-	if o != nil && o.LastUse.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetLastUse gets a reference to the given NullableTime and assigns it to the LastUse field.
-func (o *NewApiKey) SetLastUse(v time.Time) {
-	o.LastUse.Set(&v)
-}
-// SetLastUseNil sets the value for LastUse to be an explicit nil
-func (o *NewApiKey) SetLastUseNil() {
-	o.LastUse.Set(nil)
-}
-
-// UnsetLastUse ensures that no value is present for LastUse, not even an explicit nil
-func (o *NewApiKey) UnsetLastUse() {
-	o.LastUse.Unset()
-}
-
-// GetExpires returns the Expires field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *NewApiKey) GetExpires() time.Time {
-	if o == nil || IsNil(o.Expires.Get()) {
-		var ret time.Time
-		return ret
-	}
-	return *o.Expires.Get()
-}
-
-// GetExpiresOk returns a tuple with the Expires field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *NewApiKey) GetExpiresOk() (*time.Time, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Expires.Get(), o.Expires.IsSet()
-}
-
-// HasExpires returns a boolean if a field has been set.
-func (o *NewApiKey) HasExpires() bool {
-	if o != nil && o.Expires.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetExpires gets a reference to the given NullableTime and assigns it to the Expires field.
-func (o *NewApiKey) SetExpires(v time.Time) {
-	o.Expires.Set(&v)
-}
-// SetExpiresNil sets the value for Expires to be an explicit nil
-func (o *NewApiKey) SetExpiresNil() {
-	o.Expires.Set(nil)
-}
-
-// UnsetExpires ensures that no value is present for Expires, not even an explicit nil
-func (o *NewApiKey) UnsetExpires() {
-	o.Expires.Unset()
-}
-
-// GetRestrictAccessToIPRange returns the RestrictAccessToIPRange field value if set, zero value otherwise.
-func (o *NewApiKey) GetRestrictAccessToIPRange() []string {
-	if o == nil || IsNil(o.RestrictAccessToIPRange) {
-		var ret []string
-		return ret
-	}
-	return o.RestrictAccessToIPRange
-}
-
-// GetRestrictAccessToIPRangeOk returns a tuple with the RestrictAccessToIPRange field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *NewApiKey) GetRestrictAccessToIPRangeOk() ([]string, bool) {
-	if o == nil || IsNil(o.RestrictAccessToIPRange) {
-		return nil, false
-	}
-	return o.RestrictAccessToIPRange, true
-}
-
-// HasRestrictAccessToIPRange returns a boolean if a field has been set.
-func (o *NewApiKey) HasRestrictAccessToIPRange() bool {
-	if o != nil && !IsNil(o.RestrictAccessToIPRange) {
-		return true
-	}
-
-	return false
-}
-
-// SetRestrictAccessToIPRange gets a reference to the given []string and assigns it to the RestrictAccessToIPRange field.
-func (o *NewApiKey) SetRestrictAccessToIPRange(v []string) {
-	o.RestrictAccessToIPRange = v
+// SetApiKey sets field value
+func (o *NewApiKey) SetApiKey(v ApiKeyDetails) {
+	o.ApiKey = v
 }
 
 func (o NewApiKey) MarshalJSON() ([]byte, error) {
@@ -308,28 +106,47 @@ func (o NewApiKey) MarshalJSON() ([]byte, error) {
 
 func (o NewApiKey) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Token) {
-		toSerialize["Token"] = o.Token
-	}
-	if !IsNil(o.AccessLevel) {
-		toSerialize["AccessLevel"] = o.AccessLevel
-	}
-	if !IsNil(o.Name) {
-		toSerialize["Name"] = o.Name
-	}
-	if !IsNil(o.DateCreated) {
-		toSerialize["DateCreated"] = o.DateCreated
-	}
-	if o.LastUse.IsSet() {
-		toSerialize["LastUse"] = o.LastUse.Get()
-	}
-	if o.Expires.IsSet() {
-		toSerialize["Expires"] = o.Expires.Get()
-	}
-	if !IsNil(o.RestrictAccessToIPRange) {
-		toSerialize["RestrictAccessToIPRange"] = o.RestrictAccessToIPRange
-	}
+	toSerialize["Token"] = o.Token
+	toSerialize["ApiKey"] = o.ApiKey
 	return toSerialize, nil
+}
+
+func (o *NewApiKey) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"Token",
+		"ApiKey",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varNewApiKey := _NewApiKey{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varNewApiKey)
+
+	if err != nil {
+		return err
+	}
+
+	*o = NewApiKey(varNewApiKey)
+
+	return err
 }
 
 type NullableNewApiKey struct {

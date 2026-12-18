@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_SuppressionsAPIService(t *testing.T) {
@@ -38,9 +38,10 @@ func Test_ElasticEmail_SuppressionsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		httpRes, err := apiClient.SuppressionsAPI.SuppressionsBouncesImportPost(context.Background()).Execute()
+		resp, httpRes, err := apiClient.SuppressionsAPI.SuppressionsBouncesImportPost(context.Background()).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -63,9 +64,10 @@ func Test_ElasticEmail_SuppressionsAPIService(t *testing.T) {
 
 		var email string
 
-		httpRes, err := apiClient.SuppressionsAPI.SuppressionsByEmailDelete(context.Background(), email).Execute()
+		resp, httpRes, err := apiClient.SuppressionsAPI.SuppressionsByEmailDelete(context.Background(), email).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -100,9 +102,10 @@ func Test_ElasticEmail_SuppressionsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		httpRes, err := apiClient.SuppressionsAPI.SuppressionsComplaintsImportPost(context.Background()).Execute()
+		resp, httpRes, err := apiClient.SuppressionsAPI.SuppressionsComplaintsImportPost(context.Background()).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -131,6 +134,18 @@ func Test_ElasticEmail_SuppressionsAPIService(t *testing.T) {
 
 	})
 
+	t.Run("Test SuppressionsAPIService SuppressionsPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.SuppressionsAPI.SuppressionsPost(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test SuppressionsAPIService SuppressionsUnsubscribesGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
@@ -147,9 +162,10 @@ func Test_ElasticEmail_SuppressionsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		httpRes, err := apiClient.SuppressionsAPI.SuppressionsUnsubscribesImportPost(context.Background()).Execute()
+		resp, httpRes, err := apiClient.SuppressionsAPI.SuppressionsUnsubscribesImportPost(context.Background()).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

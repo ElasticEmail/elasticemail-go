@@ -1,20 +1,21 @@
 # \TemplatesAPI
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**TemplatesByNameDelete**](TemplatesAPI.md#TemplatesByNameDelete) | **Delete** /templates/{name} | Delete Template
-[**TemplatesByNameGet**](TemplatesAPI.md#TemplatesByNameGet) | **Get** /templates/{name} | Load Template
-[**TemplatesByNamePut**](TemplatesAPI.md#TemplatesByNamePut) | **Put** /templates/{name} | Update Template
-[**TemplatesGet**](TemplatesAPI.md#TemplatesGet) | **Get** /templates | Load Templates
+[**TemplatesByTemplatenameDelete**](TemplatesAPI.md#TemplatesByTemplatenameDelete) | **Delete** /templates/{templateName} | Delete Template
+[**TemplatesByTemplatenameGet**](TemplatesAPI.md#TemplatesByTemplatenameGet) | **Get** /templates/{templateName} | Get Template
+[**TemplatesByTemplatenamePut**](TemplatesAPI.md#TemplatesByTemplatenamePut) | **Put** /templates/{templateName} | Update Template
+[**TemplatesCategoriesListGet**](TemplatesAPI.md#TemplatesCategoriesListGet) | **Get** /templates/categories/list | List Templates by Category
+[**TemplatesGet**](TemplatesAPI.md#TemplatesGet) | **Get** /templates | List Templates
 [**TemplatesPost**](TemplatesAPI.md#TemplatesPost) | **Post** /templates | Add Template
 
 
 
-## TemplatesByNameDelete
+## TemplatesByTemplatenameDelete
 
-> TemplatesByNameDelete(ctx, name).Execute()
+> Api5Envelope TemplatesByTemplatenameDelete(ctx, templateName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Delete Template
 
@@ -29,19 +30,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "Template01" // string | Name of template.
+	templateName := "templateName_example" // string | Exact template name.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.TemplatesAPI.TemplatesByNameDelete(context.Background(), name).Execute()
+	resp, r, err := apiClient.TemplatesAPI.TemplatesByTemplatenameDelete(context.Background(), templateName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesByNameDelete``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesByTemplatenameDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `TemplatesByTemplatenameDelete`: Api5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesByTemplatenameDelete`: %v\n", resp)
 }
 ```
 
@@ -51,20 +55,21 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of template. | 
+**templateName** | **string** | Exact template name. | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiTemplatesByNameDeleteRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiTemplatesByTemplatenameDeleteRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
- (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -73,18 +78,18 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
 
-## TemplatesByNameGet
+## TemplatesByTemplatenameGet
 
-> Template TemplatesByNameGet(ctx, name).Execute()
+> TemplateDetailsApi5Envelope TemplatesByTemplatenameGet(ctx, templateName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Template
+Get Template
 
 
 
@@ -97,21 +102,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "Template01" // string | Name of template.
+	templateName := "templateName_example" // string | Exact template name.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.TemplatesByNameGet(context.Background(), name).Execute()
+	resp, r, err := apiClient.TemplatesAPI.TemplatesByTemplatenameGet(context.Background(), templateName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesByNameGet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesByTemplatenameGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TemplatesByNameGet`: Template
-	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesByNameGet`: %v\n", resp)
+	// response from `TemplatesByTemplatenameGet`: TemplateDetailsApi5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesByTemplatenameGet`: %v\n", resp)
 }
 ```
 
@@ -121,20 +127,21 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of template. | 
+**templateName** | **string** | Exact template name. | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiTemplatesByNameGetRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiTemplatesByTemplatenameGetRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -143,16 +150,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
 
-## TemplatesByNamePut
+## TemplatesByTemplatenamePut
 
-> Template TemplatesByNamePut(ctx, name).TemplatePayload(templatePayload).Execute()
+> TemplateDetailsApi5Envelope TemplatesByTemplatenamePut(ctx, templateName).TemplateToSave(templateToSave).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Update Template
 
@@ -167,22 +174,23 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "Template01" // string | Name of template.
-	templatePayload := *openapiclient.NewTemplatePayload("Name_example") // TemplatePayload | 
+	templateName := "templateName_example" // string | Exact current template name.
+	templateToSave := *openapiclient.NewTemplateToSave("Name_example", openapiclient.TemplateScope("Personal")) // TemplateToSave | Complete replacement definition.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.TemplatesByNamePut(context.Background(), name).TemplatePayload(templatePayload).Execute()
+	resp, r, err := apiClient.TemplatesAPI.TemplatesByTemplatenamePut(context.Background(), templateName).TemplateToSave(templateToSave).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesByNamePut``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesByTemplatenamePut``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TemplatesByNamePut`: Template
-	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesByNamePut`: %v\n", resp)
+	// response from `TemplatesByTemplatenamePut`: TemplateDetailsApi5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesByTemplatenamePut`: %v\n", resp)
 }
 ```
 
@@ -192,21 +200,22 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of template. | 
+**templateName** | **string** | Exact current template name. | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiTemplatesByNamePutRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiTemplatesByTemplatenamePutRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **templatePayload** | [**TemplatePayload**](TemplatePayload.md) |  | 
+ **templateToSave** | [**TemplateToSave**](TemplateToSave.md) | Complete replacement definition. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -215,18 +224,18 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
 
-## TemplatesGet
+## TemplatesCategoriesListGet
 
-> []Template TemplatesGet(ctx).ScopeType(scopeType).TemplateTypes(templateTypes).Limit(limit).Offset(offset).Execute()
+> TemplateCategoryItemListApi5Envelope TemplatesCategoriesListGet(ctx).Category(category).TemplateTypes(templateTypes).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Templates
+List Templates by Category
 
 
 
@@ -239,23 +248,98 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	scopeType := []openapiclient.TemplateScope{openapiclient.TemplateScope("Personal")} // []TemplateScope | Return templates with specified scope only
-	templateTypes := []openapiclient.TemplateType{openapiclient.TemplateType("RawHTML")} // []TemplateType | Return templates with specified type only (optional)
-	limit := int32(100) // int32 | Maximum number of returned items. (optional)
-	offset := int32(20) // int32 | How many items should be returned ahead. (optional)
+	category := []openapiclient.TemplateListCategory{openapiclient.TemplateListCategory("Personal")} // []TemplateListCategory | One or more categories to include.
+	templateTypes := []openapiclient.TemplateType{openapiclient.TemplateType("RawHTML")} // []TemplateType | Editor types to include. Omit for all supported email template types. (optional)
+	limit := int32(56) // int32 | How many templates to return. (optional) (default to 50)
+	offset := int32(56) // int32 | How many templates to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.TemplatesGet(context.Background()).ScopeType(scopeType).TemplateTypes(templateTypes).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.TemplatesAPI.TemplatesCategoriesListGet(context.Background()).Category(category).TemplateTypes(templateTypes).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesCategoriesListGet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `TemplatesCategoriesListGet`: TemplateCategoryItemListApi5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesCategoriesListGet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiTemplatesCategoriesListGetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **category** | [**[]TemplateListCategory**](TemplateListCategory.md) | One or more categories to include. | 
+ **templateTypes** | [**[]TemplateType**](TemplateType.md) | Editor types to include. Omit for all supported email template types. | 
+ **limit** | **int32** | How many templates to return. | [default to 50]
+ **offset** | **int32** | How many templates to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
+
+### Return type
+
+[**TemplateCategoryItemListApi5Envelope**](TemplateCategoryItemListApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## TemplatesGet
+
+> TemplateDetailsListApi5Envelope TemplatesGet(ctx).ScopeType(scopeType).TemplateTypes(templateTypes).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
+
+List Templates
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
+)
+
+func main() {
+	scopeType := []openapiclient.TemplateScope{openapiclient.TemplateScope("Personal")} // []TemplateScope | Scopes to include. Omit to include both Personal and Global. (optional)
+	templateTypes := []openapiclient.TemplateType{openapiclient.TemplateType("RawHTML")} // []TemplateType | Editor types to include. Omit to include RawHTML, DragDropEditor and TemplateEditor. (optional)
+	limit := int32(56) // int32 | How many templates to return. (optional) (default to 50)
+	offset := int32(56) // int32 | How many templates to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.TemplatesAPI.TemplatesGet(context.Background()).ScopeType(scopeType).TemplateTypes(templateTypes).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TemplatesGet`: []Template
+	// response from `TemplatesGet`: TemplateDetailsListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesGet`: %v\n", resp)
 }
 ```
@@ -271,14 +355,15 @@ Other parameters are passed through a pointer to a apiTemplatesGetRequest struct
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **scopeType** | [**[]TemplateScope**](TemplateScope.md) | Return templates with specified scope only | 
- **templateTypes** | [**[]TemplateType**](TemplateType.md) | Return templates with specified type only | 
- **limit** | **int32** | Maximum number of returned items. | 
- **offset** | **int32** | How many items should be returned ahead. | 
+ **scopeType** | [**[]TemplateScope**](TemplateScope.md) | Scopes to include. Omit to include both Personal and Global. | 
+ **templateTypes** | [**[]TemplateType**](TemplateType.md) | Editor types to include. Omit to include RawHTML, DragDropEditor and TemplateEditor. | 
+ **limit** | **int32** | How many templates to return. | [default to 50]
+ **offset** | **int32** | How many templates to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]Template**](Template.md)
+[**TemplateDetailsListApi5Envelope**](TemplateDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -287,7 +372,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -296,7 +381,7 @@ Name | Type | Description  | Notes
 
 ## TemplatesPost
 
-> Template TemplatesPost(ctx).TemplatePayload(templatePayload).Execute()
+> TemplateDetailsApi5Envelope TemplatesPost(ctx).TemplateToSave(templateToSave).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Add Template
 
@@ -311,20 +396,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	templatePayload := *openapiclient.NewTemplatePayload("Name_example") // TemplatePayload | 
+	templateToSave := *openapiclient.NewTemplateToSave("Name_example", openapiclient.TemplateScope("Personal")) // TemplateToSave | Template definition to create.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.TemplatesAPI.TemplatesPost(context.Background()).TemplatePayload(templatePayload).Execute()
+	resp, r, err := apiClient.TemplatesAPI.TemplatesPost(context.Background()).TemplateToSave(templateToSave).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `TemplatesAPI.TemplatesPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `TemplatesPost`: Template
+	// response from `TemplatesPost`: TemplateDetailsApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `TemplatesAPI.TemplatesPost`: %v\n", resp)
 }
 ```
@@ -340,11 +426,12 @@ Other parameters are passed through a pointer to a apiTemplatesPostRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **templatePayload** | [**TemplatePayload**](TemplatePayload.md) |  | 
+ **templateToSave** | [**TemplateToSave**](TemplateToSave.md) | Template definition to create. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**Template**](Template.md)
+[**TemplateDetailsApi5Envelope**](TemplateDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -353,7 +440,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

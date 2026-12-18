@@ -1,17 +1,17 @@
 # \SecurityAPI
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**SecurityApikeysByNameDelete**](SecurityAPI.md#SecurityApikeysByNameDelete) | **Delete** /security/apikeys/{name} | Delete ApiKey
-[**SecurityApikeysByNameGet**](SecurityAPI.md#SecurityApikeysByNameGet) | **Get** /security/apikeys/{name} | Load ApiKey
-[**SecurityApikeysByNamePut**](SecurityAPI.md#SecurityApikeysByNamePut) | **Put** /security/apikeys/{name} | Update ApiKey
-[**SecurityApikeysGet**](SecurityAPI.md#SecurityApikeysGet) | **Get** /security/apikeys | List ApiKeys
-[**SecurityApikeysPost**](SecurityAPI.md#SecurityApikeysPost) | **Post** /security/apikeys | Add ApiKey
+[**SecurityApikeysByNameDelete**](SecurityAPI.md#SecurityApikeysByNameDelete) | **Delete** /security/apikeys/{name} | Delete API Key
+[**SecurityApikeysByNameGet**](SecurityAPI.md#SecurityApikeysByNameGet) | **Get** /security/apikeys/{name} | Load API Key
+[**SecurityApikeysByNamePatch**](SecurityAPI.md#SecurityApikeysByNamePatch) | **Patch** /security/apikeys/{name} | Update API Key
+[**SecurityApikeysGet**](SecurityAPI.md#SecurityApikeysGet) | **Get** /security/apikeys | List API Keys
+[**SecurityApikeysPost**](SecurityAPI.md#SecurityApikeysPost) | **Post** /security/apikeys | Add API Key
 [**SecuritySmtpByNameDelete**](SecurityAPI.md#SecuritySmtpByNameDelete) | **Delete** /security/smtp/{name} | Delete SMTP Credential
 [**SecuritySmtpByNameGet**](SecurityAPI.md#SecuritySmtpByNameGet) | **Get** /security/smtp/{name} | Load SMTP Credential
-[**SecuritySmtpByNamePut**](SecurityAPI.md#SecuritySmtpByNamePut) | **Put** /security/smtp/{name} | Update SMTP Credential
+[**SecuritySmtpByNamePatch**](SecurityAPI.md#SecuritySmtpByNamePatch) | **Patch** /security/smtp/{name} | Update SMTP Credential
 [**SecuritySmtpGet**](SecurityAPI.md#SecuritySmtpGet) | **Get** /security/smtp | List SMTP Credentials
 [**SecuritySmtpPost**](SecurityAPI.md#SecuritySmtpPost) | **Post** /security/smtp | Add SMTP Credential
 
@@ -19,9 +19,9 @@ Method | HTTP request | Description
 
 ## SecurityApikeysByNameDelete
 
-> SecurityApikeysByNameDelete(ctx, name).Subaccount(subaccount).Execute()
+> Api5Envelope SecurityApikeysByNameDelete(ctx, name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Delete ApiKey
+Delete API Key
 
 
 
@@ -34,20 +34,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | Name of the ApiKey
-	subaccount := "subaccount_example" // string | Email of the subaccount of which ApiKey should be deleted (optional)
+	name := "name_example" // string | Name of the API key.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.SecurityAPI.SecurityApikeysByNameDelete(context.Background(), name).Subaccount(subaccount).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecurityApikeysByNameDelete(context.Background(), name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecurityApikeysByNameDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `SecurityApikeysByNameDelete`: Api5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecurityApikeysByNameDelete`: %v\n", resp)
 }
 ```
 
@@ -57,7 +59,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the ApiKey | 
+**name** | **string** | Name of the API key. | 
 
 ### Other Parameters
 
@@ -67,11 +69,11 @@ Other parameters are passed through a pointer to a apiSecurityApikeysByNameDelet
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **subaccount** | **string** | Email of the subaccount of which ApiKey should be deleted | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
- (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -80,7 +82,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -89,9 +91,9 @@ Name | Type | Description  | Notes
 
 ## SecurityApikeysByNameGet
 
-> ApiKey SecurityApikeysByNameGet(ctx, name).Subaccount(subaccount).Execute()
+> ApiKeyDetailsApi5Envelope SecurityApikeysByNameGet(ctx, name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load ApiKey
+Load API Key
 
 
 
@@ -104,21 +106,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | Name of the ApiKey
-	subaccount := "subaccount_example" // string | Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)
+	name := "name_example" // string | Name of the API key.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecurityApikeysByNameGet(context.Background(), name).Subaccount(subaccount).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecurityApikeysByNameGet(context.Background(), name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecurityApikeysByNameGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecurityApikeysByNameGet`: ApiKey
+	// response from `SecurityApikeysByNameGet`: ApiKeyDetailsApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecurityApikeysByNameGet`: %v\n", resp)
 }
 ```
@@ -129,7 +131,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the ApiKey | 
+**name** | **string** | Name of the API key. | 
 
 ### Other Parameters
 
@@ -139,11 +141,11 @@ Other parameters are passed through a pointer to a apiSecurityApikeysByNameGetRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **subaccount** | **string** | Email of the subaccount of which ApiKey should be loaded. The default API key created for the subaccount has a 48-hour expiration period. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ApiKey**](ApiKey.md)
+[**ApiKeyDetailsApi5Envelope**](ApiKeyDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -152,18 +154,18 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
 
-## SecurityApikeysByNamePut
+## SecurityApikeysByNamePatch
 
-> ApiKey SecurityApikeysByNamePut(ctx, name).ApiKeyPayload(apiKeyPayload).Execute()
+> ApiKeyDetailsApi5Envelope SecurityApikeysByNamePatch(ctx, name).ApiKeyChanges(apiKeyChanges).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Update ApiKey
+Update API Key
 
 
 
@@ -176,22 +178,23 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | Name of the ApiKey
-	apiKeyPayload := *openapiclient.NewApiKeyPayload("Name_example", []openapiclient.AccessLevel{openapiclient.AccessLevel("None")}) // ApiKeyPayload | 
+	name := "name_example" // string | Name of the API key.
+	apiKeyChanges := *openapiclient.NewApiKeyChanges() // ApiKeyChanges | Values to change
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecurityApikeysByNamePut(context.Background(), name).ApiKeyPayload(apiKeyPayload).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecurityApikeysByNamePatch(context.Background(), name).ApiKeyChanges(apiKeyChanges).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecurityApikeysByNamePut``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecurityApikeysByNamePatch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecurityApikeysByNamePut`: ApiKey
-	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecurityApikeysByNamePut`: %v\n", resp)
+	// response from `SecurityApikeysByNamePatch`: ApiKeyDetailsApi5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecurityApikeysByNamePatch`: %v\n", resp)
 }
 ```
 
@@ -201,21 +204,22 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the ApiKey | 
+**name** | **string** | Name of the API key. | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiSecurityApikeysByNamePutRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiSecurityApikeysByNamePatchRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **apiKeyPayload** | [**ApiKeyPayload**](ApiKeyPayload.md) |  | 
+ **apiKeyChanges** | [**ApiKeyChanges**](ApiKeyChanges.md) | Values to change | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ApiKey**](ApiKey.md)
+[**ApiKeyDetailsApi5Envelope**](ApiKeyDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -224,7 +228,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -233,9 +237,9 @@ Name | Type | Description  | Notes
 
 ## SecurityApikeysGet
 
-> []ApiKey SecurityApikeysGet(ctx).Subaccount(subaccount).Execute()
+> ApiKeyDetailsListApi5Envelope SecurityApikeysGet(ctx).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-List ApiKeys
+List API Keys
 
 
 
@@ -248,20 +252,20 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	subaccount := "subaccount_example" // string | Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. (optional)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecurityApikeysGet(context.Background()).Subaccount(subaccount).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecurityApikeysGet(context.Background()).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecurityApikeysGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecurityApikeysGet`: []ApiKey
+	// response from `SecurityApikeysGet`: ApiKeyDetailsListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecurityApikeysGet`: %v\n", resp)
 }
 ```
@@ -277,11 +281,11 @@ Other parameters are passed through a pointer to a apiSecurityApikeysGetRequest 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **subaccount** | **string** | Email of the subaccount of which ApiKeys should be loaded. The default API key created for the subaccount has a 48-hour expiration period. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]ApiKey**](ApiKey.md)
+[**ApiKeyDetailsListApi5Envelope**](ApiKeyDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -290,7 +294,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -299,9 +303,9 @@ Name | Type | Description  | Notes
 
 ## SecurityApikeysPost
 
-> NewApiKey SecurityApikeysPost(ctx).ApiKeyPayload(apiKeyPayload).Execute()
+> NewApiKeyApi5Envelope SecurityApikeysPost(ctx).ApiKeyToAdd(apiKeyToAdd).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Add ApiKey
+Add API Key
 
 
 
@@ -314,20 +318,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	apiKeyPayload := *openapiclient.NewApiKeyPayload("Name_example", []openapiclient.AccessLevel{openapiclient.AccessLevel("None")}) // ApiKeyPayload | 
+	apiKeyToAdd := *openapiclient.NewApiKeyToAdd("Name_example") // ApiKeyToAdd | API key to create
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecurityApikeysPost(context.Background()).ApiKeyPayload(apiKeyPayload).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecurityApikeysPost(context.Background()).ApiKeyToAdd(apiKeyToAdd).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecurityApikeysPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecurityApikeysPost`: NewApiKey
+	// response from `SecurityApikeysPost`: NewApiKeyApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecurityApikeysPost`: %v\n", resp)
 }
 ```
@@ -343,11 +348,12 @@ Other parameters are passed through a pointer to a apiSecurityApikeysPostRequest
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **apiKeyPayload** | [**ApiKeyPayload**](ApiKeyPayload.md) |  | 
+ **apiKeyToAdd** | [**ApiKeyToAdd**](ApiKeyToAdd.md) | API key to create | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**NewApiKey**](NewApiKey.md)
+[**NewApiKeyApi5Envelope**](NewApiKeyApi5Envelope.md)
 
 ### Authorization
 
@@ -356,7 +362,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -365,7 +371,7 @@ Name | Type | Description  | Notes
 
 ## SecuritySmtpByNameDelete
 
-> SecuritySmtpByNameDelete(ctx, name).Subaccount(subaccount).Execute()
+> Api5Envelope SecuritySmtpByNameDelete(ctx, name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Delete SMTP Credential
 
@@ -380,20 +386,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | Name of the SMTP Credential
-	subaccount := "subaccount_example" // string | Email of the subaccount of which credential should be deleted (optional)
+	name := "name_example" // string | The SMTP username of the credential.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.SecurityAPI.SecuritySmtpByNameDelete(context.Background(), name).Subaccount(subaccount).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecuritySmtpByNameDelete(context.Background(), name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecuritySmtpByNameDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `SecuritySmtpByNameDelete`: Api5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecuritySmtpByNameDelete`: %v\n", resp)
 }
 ```
 
@@ -403,7 +411,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the SMTP Credential | 
+**name** | **string** | The SMTP username of the credential. | 
 
 ### Other Parameters
 
@@ -413,11 +421,11 @@ Other parameters are passed through a pointer to a apiSecuritySmtpByNameDeleteRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **subaccount** | **string** | Email of the subaccount of which credential should be deleted | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
- (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -426,7 +434,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -435,7 +443,7 @@ Name | Type | Description  | Notes
 
 ## SecuritySmtpByNameGet
 
-> SmtpCredentials SecuritySmtpByNameGet(ctx, name).Subaccount(subaccount).Execute()
+> SmtpCredentialDetailsApi5Envelope SecuritySmtpByNameGet(ctx, name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Load SMTP Credential
 
@@ -450,21 +458,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | Name of the SMTP Credential
-	subaccount := "subaccount_example" // string | Email of the subaccount of which credential should be loaded (optional)
+	name := "name_example" // string | The SMTP username of the credential.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecuritySmtpByNameGet(context.Background(), name).Subaccount(subaccount).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecuritySmtpByNameGet(context.Background(), name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecuritySmtpByNameGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecuritySmtpByNameGet`: SmtpCredentials
+	// response from `SecuritySmtpByNameGet`: SmtpCredentialDetailsApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecuritySmtpByNameGet`: %v\n", resp)
 }
 ```
@@ -475,7 +483,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the SMTP Credential | 
+**name** | **string** | The SMTP username of the credential. | 
 
 ### Other Parameters
 
@@ -485,11 +493,11 @@ Other parameters are passed through a pointer to a apiSecuritySmtpByNameGetReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **subaccount** | **string** | Email of the subaccount of which credential should be loaded | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**SmtpCredentials**](SmtpCredentials.md)
+[**SmtpCredentialDetailsApi5Envelope**](SmtpCredentialDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -498,16 +506,16 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
 
-## SecuritySmtpByNamePut
+## SecuritySmtpByNamePatch
 
-> SmtpCredentials SecuritySmtpByNamePut(ctx, name).SmtpCredentialsPayload(smtpCredentialsPayload).Execute()
+> SmtpCredentialDetailsApi5Envelope SecuritySmtpByNamePatch(ctx, name).SmtpCredentialChanges(smtpCredentialChanges).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Update SMTP Credential
 
@@ -522,22 +530,23 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | Name of the SMTP Credential
-	smtpCredentialsPayload := *openapiclient.NewSmtpCredentialsPayload("Name_example") // SmtpCredentialsPayload | 
+	name := "name_example" // string | The SMTP username of the credential.
+	smtpCredentialChanges := *openapiclient.NewSmtpCredentialChanges() // SmtpCredentialChanges | Values to change
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecuritySmtpByNamePut(context.Background(), name).SmtpCredentialsPayload(smtpCredentialsPayload).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecuritySmtpByNamePatch(context.Background(), name).SmtpCredentialChanges(smtpCredentialChanges).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecuritySmtpByNamePut``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecuritySmtpByNamePatch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecuritySmtpByNamePut`: SmtpCredentials
-	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecuritySmtpByNamePut`: %v\n", resp)
+	// response from `SecuritySmtpByNamePatch`: SmtpCredentialDetailsApi5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecuritySmtpByNamePatch`: %v\n", resp)
 }
 ```
 
@@ -547,21 +556,22 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of the SMTP Credential | 
+**name** | **string** | The SMTP username of the credential. | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiSecuritySmtpByNamePutRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiSecuritySmtpByNamePatchRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **smtpCredentialsPayload** | [**SmtpCredentialsPayload**](SmtpCredentialsPayload.md) |  | 
+ **smtpCredentialChanges** | [**SmtpCredentialChanges**](SmtpCredentialChanges.md) | Values to change | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**SmtpCredentials**](SmtpCredentials.md)
+[**SmtpCredentialDetailsApi5Envelope**](SmtpCredentialDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -570,7 +580,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -579,7 +589,7 @@ Name | Type | Description  | Notes
 
 ## SecuritySmtpGet
 
-> []SmtpCredentials SecuritySmtpGet(ctx).Subaccount(subaccount).Execute()
+> SmtpCredentialDetailsListApi5Envelope SecuritySmtpGet(ctx).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 List SMTP Credentials
 
@@ -594,20 +604,20 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	subaccount := "subaccount_example" // string | Email of the subaccount of which credentials should be listed (optional)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecuritySmtpGet(context.Background()).Subaccount(subaccount).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecuritySmtpGet(context.Background()).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecuritySmtpGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecuritySmtpGet`: []SmtpCredentials
+	// response from `SecuritySmtpGet`: SmtpCredentialDetailsListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecuritySmtpGet`: %v\n", resp)
 }
 ```
@@ -623,11 +633,11 @@ Other parameters are passed through a pointer to a apiSecuritySmtpGetRequest str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **subaccount** | **string** | Email of the subaccount of which credentials should be listed | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]SmtpCredentials**](SmtpCredentials.md)
+[**SmtpCredentialDetailsListApi5Envelope**](SmtpCredentialDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -636,7 +646,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -645,7 +655,7 @@ Name | Type | Description  | Notes
 
 ## SecuritySmtpPost
 
-> NewSmtpCredentials SecuritySmtpPost(ctx).SmtpCredentialsPayload(smtpCredentialsPayload).Execute()
+> NewSmtpCredentialApi5Envelope SecuritySmtpPost(ctx).SmtpCredentialToAdd(smtpCredentialToAdd).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Add SMTP Credential
 
@@ -660,20 +670,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	smtpCredentialsPayload := *openapiclient.NewSmtpCredentialsPayload("Name_example") // SmtpCredentialsPayload | 
+	smtpCredentialToAdd := *openapiclient.NewSmtpCredentialToAdd("Name_example") // SmtpCredentialToAdd | SMTP credential to create
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SecurityAPI.SecuritySmtpPost(context.Background()).SmtpCredentialsPayload(smtpCredentialsPayload).Execute()
+	resp, r, err := apiClient.SecurityAPI.SecuritySmtpPost(context.Background()).SmtpCredentialToAdd(smtpCredentialToAdd).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityAPI.SecuritySmtpPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SecuritySmtpPost`: NewSmtpCredentials
+	// response from `SecuritySmtpPost`: NewSmtpCredentialApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SecurityAPI.SecuritySmtpPost`: %v\n", resp)
 }
 ```
@@ -689,11 +700,12 @@ Other parameters are passed through a pointer to a apiSecuritySmtpPostRequest st
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **smtpCredentialsPayload** | [**SmtpCredentialsPayload**](SmtpCredentialsPayload.md) |  | 
+ **smtpCredentialToAdd** | [**SmtpCredentialToAdd**](SmtpCredentialToAdd.md) | SMTP credential to create | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**NewSmtpCredentials**](NewSmtpCredentials.md)
+[**NewSmtpCredentialApi5Envelope**](NewSmtpCredentialApi5Envelope.md)
 
 ### Authorization
 
@@ -702,7 +714,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

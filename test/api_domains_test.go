@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_DomainsAPIService(t *testing.T) {
@@ -28,9 +28,24 @@ func Test_ElasticEmail_DomainsAPIService(t *testing.T) {
 
 		var domain string
 
-		httpRes, err := apiClient.DomainsAPI.DomainsByDomainDelete(context.Background(), domain).Execute()
+		resp, httpRes, err := apiClient.DomainsAPI.DomainsByDomainDelete(context.Background(), domain).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test DomainsAPIService DomainsByDomainDkimPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var domain string
+
+		resp, httpRes, err := apiClient.DomainsAPI.DomainsByDomainDkimPost(context.Background(), domain).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

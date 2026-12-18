@@ -1,24 +1,25 @@
 # \EventsAPI
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**EventsByTransactionidGet**](EventsAPI.md#EventsByTransactionidGet) | **Get** /events/{transactionid} | Load Email Events
+[**EventsByTransactionidGet**](EventsAPI.md#EventsByTransactionidGet) | **Get** /events/{transactionId} | List Transaction Events
 [**EventsChannelsByNameExportPost**](EventsAPI.md#EventsChannelsByNameExportPost) | **Post** /events/channels/{name}/export | Export Channel Events
-[**EventsChannelsByNameGet**](EventsAPI.md#EventsChannelsByNameGet) | **Get** /events/channels/{name} | Load Channel Events
-[**EventsChannelsExportByIdStatusGet**](EventsAPI.md#EventsChannelsExportByIdStatusGet) | **Get** /events/channels/export/{id}/status | Check Channel Export Status
-[**EventsExportByIdStatusGet**](EventsAPI.md#EventsExportByIdStatusGet) | **Get** /events/export/{id}/status | Check Export Status
+[**EventsChannelsByNameGet**](EventsAPI.md#EventsChannelsByNameGet) | **Get** /events/channels/{name} | List Channel Events
+[**EventsChannelsExportByIdStatusGet**](EventsAPI.md#EventsChannelsExportByIdStatusGet) | **Get** /events/channels/export/{id}/status | Get Channel Event Export Status
+[**EventsExportByIdStatusGet**](EventsAPI.md#EventsExportByIdStatusGet) | **Get** /events/export/{id}/status | Get Event Export Status
 [**EventsExportPost**](EventsAPI.md#EventsExportPost) | **Post** /events/export | Export Events
-[**EventsGet**](EventsAPI.md#EventsGet) | **Get** /events | Load Events
+[**EventsGet**](EventsAPI.md#EventsGet) | **Get** /events | List Events
+[**EventsMessagesByMsgidGet**](EventsAPI.md#EventsMessagesByMsgidGet) | **Get** /events/messages/{msgid} | Load Message Event History
 
 
 
 ## EventsByTransactionidGet
 
-> []RecipientEvent EventsByTransactionidGet(ctx, transactionid).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).Execute()
+> EventDetailsListApi5Envelope EventsByTransactionidGet(ctx, transactionId).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Email Events
+List Transaction Events
 
 
 
@@ -32,25 +33,26 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	transactionid := "TransactionID" // string | ID number of transaction
-	from := time.Now() // time.Time | Starting date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	to := time.Now() // time.Time | Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	orderBy := openapiclient.EventsOrderBy("DateDescending") // EventsOrderBy |  (optional) (default to "DateDescending")
-	limit := int32(100) // int32 | Maximum number of returned items. (optional)
-	offset := int32(20) // int32 | How many items should be returned ahead. (optional)
+	transactionId := "transactionId_example" // string | Transaction identifier returned when the email was sent.
+	from := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. (optional)
+	to := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. (optional)
+	orderBy := openapiclient.EventOrderBy("DateDescending") // EventOrderBy | Ordering for event timestamps. (optional) (default to "DateDescending")
+	limit := int32(56) // int32 | How many events to return. (optional) (default to 50)
+	offset := int32(56) // int32 | How many matching events to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsByTransactionidGet(context.Background(), transactionid).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsByTransactionidGet(context.Background(), transactionId).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsByTransactionidGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EventsByTransactionidGet`: []RecipientEvent
+	// response from `EventsByTransactionidGet`: EventDetailsListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsByTransactionidGet`: %v\n", resp)
 }
 ```
@@ -61,7 +63,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**transactionid** | **string** | ID number of transaction | 
+**transactionId** | **string** | Transaction identifier returned when the email was sent. | 
 
 ### Other Parameters
 
@@ -71,15 +73,16 @@ Other parameters are passed through a pointer to a apiEventsByTransactionidGetRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **from** | **time.Time** | Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **time.Time** | Ending date for search in YYYY-MM-DDThh:mm:ss format. | 
- **orderBy** | [**EventsOrderBy**](EventsOrderBy.md) |  | [default to &quot;DateDescending&quot;]
- **limit** | **int32** | Maximum number of returned items. | 
- **offset** | **int32** | How many items should be returned ahead. | 
+ **from** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. | 
+ **to** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. | 
+ **orderBy** | [**EventOrderBy**](EventOrderBy.md) | Ordering for event timestamps. | [default to &quot;DateDescending&quot;]
+ **limit** | **int32** | How many events to return. | [default to 50]
+ **offset** | **int32** | How many matching events to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]RecipientEvent**](RecipientEvent.md)
+[**EventDetailsListApi5Envelope**](EventDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -88,7 +91,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -97,7 +100,7 @@ Name | Type | Description  | Notes
 
 ## EventsChannelsByNameExportPost
 
-> ExportLink EventsChannelsByNameExportPost(ctx, name).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).Execute()
+> EventExportApi5Envelope EventsChannelsByNameExportPost(ctx, name).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Export Channel Events
 
@@ -113,26 +116,27 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "Channel01" // string | Name of selected channel.
-	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Types of Events to return (optional)
-	from := time.Now() // time.Time | Starting date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	to := time.Now() // time.Time | Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	fileFormat := openapiclient.ExportFileFormats("Csv") // ExportFileFormats | Format of the exported file (optional) (default to "Csv")
-	compressionFormat := openapiclient.CompressionFormat("None") // CompressionFormat | FileResponse compression format. None or Zip. (optional) (default to "None")
-	fileName := "filename.txt" // string | Name of your file including extension. (optional)
+	name := "name_example" // string | Name of the channel whose events are exported.
+	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Event types to include. Omit to include every public event type. (optional)
+	from := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. (optional)
+	to := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. (optional)
+	fileFormat := openapiclient.EventExportFileFormat("Csv") // EventExportFileFormat | Format of the generated export file. (optional) (default to "Csv")
+	compressionFormat := openapiclient.EventExportCompressionFormat("None") // EventExportCompressionFormat | Compression applied to the generated export file. (optional) (default to "None")
+	fileName := "fileName_example" // string | Optional name for the generated export file. (optional)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsChannelsByNameExportPost(context.Background(), name).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsChannelsByNameExportPost(context.Background(), name).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsChannelsByNameExportPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EventsChannelsByNameExportPost`: ExportLink
+	// response from `EventsChannelsByNameExportPost`: EventExportApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsChannelsByNameExportPost`: %v\n", resp)
 }
 ```
@@ -143,7 +147,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of selected channel. | 
+**name** | **string** | Name of the channel whose events are exported. | 
 
 ### Other Parameters
 
@@ -153,16 +157,17 @@ Other parameters are passed through a pointer to a apiEventsChannelsByNameExport
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **eventTypes** | [**[]EventType**](EventType.md) | Types of Events to return | 
- **from** | **time.Time** | Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **time.Time** | Ending date for search in YYYY-MM-DDThh:mm:ss format. | 
- **fileFormat** | [**ExportFileFormats**](ExportFileFormats.md) | Format of the exported file | [default to &quot;Csv&quot;]
- **compressionFormat** | [**CompressionFormat**](CompressionFormat.md) | FileResponse compression format. None or Zip. | [default to &quot;None&quot;]
- **fileName** | **string** | Name of your file including extension. | 
+ **eventTypes** | [**[]EventType**](EventType.md) | Event types to include. Omit to include every public event type. | 
+ **from** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. | 
+ **to** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. | 
+ **fileFormat** | [**EventExportFileFormat**](EventExportFileFormat.md) | Format of the generated export file. | [default to &quot;Csv&quot;]
+ **compressionFormat** | [**EventExportCompressionFormat**](EventExportCompressionFormat.md) | Compression applied to the generated export file. | [default to &quot;None&quot;]
+ **fileName** | **string** | Optional name for the generated export file. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ExportLink**](ExportLink.md)
+[**EventExportApi5Envelope**](EventExportApi5Envelope.md)
 
 ### Authorization
 
@@ -171,7 +176,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -180,9 +185,9 @@ Name | Type | Description  | Notes
 
 ## EventsChannelsByNameGet
 
-> []RecipientEvent EventsChannelsByNameGet(ctx, name).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).Execute()
+> EventDetailsListApi5Envelope EventsChannelsByNameGet(ctx, name).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Channel Events
+List Channel Events
 
 
 
@@ -196,26 +201,27 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "Channel01" // string | Name of selected channel.
-	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Types of Events to return (optional)
-	from := time.Now() // time.Time | Starting date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	to := time.Now() // time.Time | Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	orderBy := openapiclient.EventsOrderBy("DateDescending") // EventsOrderBy |  (optional) (default to "DateDescending")
-	limit := int32(56) // int32 | How many items to load. Maximum for this request is 1000 items (optional)
-	offset := int32(20) // int32 | How many items should be returned ahead. (optional)
+	name := "name_example" // string | Name of the channel whose events are returned.
+	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Event types to include. Omit to include every public event type. (optional)
+	from := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. (optional)
+	to := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. (optional)
+	orderBy := openapiclient.EventOrderBy("DateDescending") // EventOrderBy | Ordering for event timestamps. (optional) (default to "DateDescending")
+	limit := int32(56) // int32 | How many events to return. (optional) (default to 50)
+	offset := int32(56) // int32 | How many matching events to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsChannelsByNameGet(context.Background(), name).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsChannelsByNameGet(context.Background(), name).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsChannelsByNameGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EventsChannelsByNameGet`: []RecipientEvent
+	// response from `EventsChannelsByNameGet`: EventDetailsListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsChannelsByNameGet`: %v\n", resp)
 }
 ```
@@ -226,7 +232,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | Name of selected channel. | 
+**name** | **string** | Name of the channel whose events are returned. | 
 
 ### Other Parameters
 
@@ -236,16 +242,17 @@ Other parameters are passed through a pointer to a apiEventsChannelsByNameGetReq
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **eventTypes** | [**[]EventType**](EventType.md) | Types of Events to return | 
- **from** | **time.Time** | Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **time.Time** | Ending date for search in YYYY-MM-DDThh:mm:ss format. | 
- **orderBy** | [**EventsOrderBy**](EventsOrderBy.md) |  | [default to &quot;DateDescending&quot;]
- **limit** | **int32** | How many items to load. Maximum for this request is 1000 items | 
- **offset** | **int32** | How many items should be returned ahead. | 
+ **eventTypes** | [**[]EventType**](EventType.md) | Event types to include. Omit to include every public event type. | 
+ **from** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. | 
+ **to** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. | 
+ **orderBy** | [**EventOrderBy**](EventOrderBy.md) | Ordering for event timestamps. | [default to &quot;DateDescending&quot;]
+ **limit** | **int32** | How many events to return. | [default to 50]
+ **offset** | **int32** | How many matching events to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]RecipientEvent**](RecipientEvent.md)
+[**EventDetailsListApi5Envelope**](EventDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -254,7 +261,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -263,9 +270,9 @@ Name | Type | Description  | Notes
 
 ## EventsChannelsExportByIdStatusGet
 
-> ExportStatus EventsChannelsExportByIdStatusGet(ctx, id).Execute()
+> EventExportStatusApi5Envelope EventsChannelsExportByIdStatusGet(ctx, id).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Check Channel Export Status
+Get Channel Event Export Status
 
 
 
@@ -278,20 +285,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	id := "E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F" // string | ID of the exported file
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Export identifier returned when the export was started.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsChannelsExportByIdStatusGet(context.Background(), id).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsChannelsExportByIdStatusGet(context.Background(), id).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsChannelsExportByIdStatusGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EventsChannelsExportByIdStatusGet`: ExportStatus
+	// response from `EventsChannelsExportByIdStatusGet`: EventExportStatusApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsChannelsExportByIdStatusGet`: %v\n", resp)
 }
 ```
@@ -302,7 +310,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | ID of the exported file | 
+**id** | **string** | Export identifier returned when the export was started. | 
 
 ### Other Parameters
 
@@ -312,10 +320,11 @@ Other parameters are passed through a pointer to a apiEventsChannelsExportByIdSt
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ExportStatus**](ExportStatus.md)
+[**EventExportStatusApi5Envelope**](EventExportStatusApi5Envelope.md)
 
 ### Authorization
 
@@ -324,7 +333,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -333,9 +342,9 @@ Name | Type | Description  | Notes
 
 ## EventsExportByIdStatusGet
 
-> ExportStatus EventsExportByIdStatusGet(ctx, id).Execute()
+> EventExportStatusApi5Envelope EventsExportByIdStatusGet(ctx, id).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Check Export Status
+Get Event Export Status
 
 
 
@@ -348,20 +357,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	id := "E33EBA7A-C20D-4D3D-8F2F-5EEF42F58E6F" // string | ID of the exported file
+	id := "38400000-8cf0-11bd-b23e-10b96e4ef00d" // string | Export identifier returned when the export was started.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsExportByIdStatusGet(context.Background(), id).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsExportByIdStatusGet(context.Background(), id).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsExportByIdStatusGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EventsExportByIdStatusGet`: ExportStatus
+	// response from `EventsExportByIdStatusGet`: EventExportStatusApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsExportByIdStatusGet`: %v\n", resp)
 }
 ```
@@ -372,7 +382,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**id** | **string** | ID of the exported file | 
+**id** | **string** | Export identifier returned when the export was started. | 
 
 ### Other Parameters
 
@@ -382,10 +392,11 @@ Other parameters are passed through a pointer to a apiEventsExportByIdStatusGetR
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ExportStatus**](ExportStatus.md)
+[**EventExportStatusApi5Envelope**](EventExportStatusApi5Envelope.md)
 
 ### Authorization
 
@@ -394,7 +405,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -403,7 +414,7 @@ Name | Type | Description  | Notes
 
 ## EventsExportPost
 
-> ExportLink EventsExportPost(ctx).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).Execute()
+> EventExportApi5Envelope EventsExportPost(ctx).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
 Export Events
 
@@ -419,25 +430,26 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Types of Events to return (optional)
-	from := time.Now() // time.Time | Starting date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	to := time.Now() // time.Time | Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	fileFormat := openapiclient.ExportFileFormats("Csv") // ExportFileFormats | Format of the exported file (optional) (default to "Csv")
-	compressionFormat := openapiclient.CompressionFormat("None") // CompressionFormat | FileResponse compression format. None or Zip. (optional) (default to "None")
-	fileName := "filename.txt" // string | Name of your file including extension. (optional)
+	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Event types to include. Omit to include every public event type. (optional)
+	from := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. (optional)
+	to := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. (optional)
+	fileFormat := openapiclient.EventExportFileFormat("Csv") // EventExportFileFormat | Format of the generated export file. (optional) (default to "Csv")
+	compressionFormat := openapiclient.EventExportCompressionFormat("None") // EventExportCompressionFormat | Compression applied to the generated export file. (optional) (default to "None")
+	fileName := "fileName_example" // string | Optional name for the generated export file. (optional)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsExportPost(context.Background()).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsExportPost(context.Background()).EventTypes(eventTypes).From(from).To(to).FileFormat(fileFormat).CompressionFormat(compressionFormat).FileName(fileName).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsExportPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EventsExportPost`: ExportLink
+	// response from `EventsExportPost`: EventExportApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsExportPost`: %v\n", resp)
 }
 ```
@@ -453,16 +465,17 @@ Other parameters are passed through a pointer to a apiEventsExportPostRequest st
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **eventTypes** | [**[]EventType**](EventType.md) | Types of Events to return | 
- **from** | **time.Time** | Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **time.Time** | Ending date for search in YYYY-MM-DDThh:mm:ss format. | 
- **fileFormat** | [**ExportFileFormats**](ExportFileFormats.md) | Format of the exported file | [default to &quot;Csv&quot;]
- **compressionFormat** | [**CompressionFormat**](CompressionFormat.md) | FileResponse compression format. None or Zip. | [default to &quot;None&quot;]
- **fileName** | **string** | Name of your file including extension. | 
+ **eventTypes** | [**[]EventType**](EventType.md) | Event types to include. Omit to include every public event type. | 
+ **from** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. | 
+ **to** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. | 
+ **fileFormat** | [**EventExportFileFormat**](EventExportFileFormat.md) | Format of the generated export file. | [default to &quot;Csv&quot;]
+ **compressionFormat** | [**EventExportCompressionFormat**](EventExportCompressionFormat.md) | Compression applied to the generated export file. | [default to &quot;None&quot;]
+ **fileName** | **string** | Optional name for the generated export file. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ExportLink**](ExportLink.md)
+[**EventExportApi5Envelope**](EventExportApi5Envelope.md)
 
 ### Authorization
 
@@ -471,7 +484,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -480,9 +493,9 @@ Name | Type | Description  | Notes
 
 ## EventsGet
 
-> []RecipientEvent EventsGet(ctx).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).Execute()
+> EventDetailsListApi5Envelope EventsGet(ctx).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Events
+List Events
 
 
 
@@ -496,25 +509,26 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Types of Events to return (optional)
-	from := time.Now() // time.Time | Starting date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	to := time.Now() // time.Time | Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)
-	orderBy := openapiclient.EventsOrderBy("DateDescending") // EventsOrderBy |  (optional) (default to "DateDescending")
-	limit := int32(56) // int32 | How many items to load. Maximum for this request is 1000 items (optional)
-	offset := int32(20) // int32 | How many items should be returned ahead. (optional)
+	eventTypes := []openapiclient.EventType{openapiclient.EventType("Submission")} // []EventType | Event types to include. Omit to include every public event type. (optional)
+	from := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. (optional)
+	to := time.Now() // time.Time | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. (optional)
+	orderBy := openapiclient.EventOrderBy("DateDescending") // EventOrderBy | Ordering for event timestamps. (optional) (default to "DateDescending")
+	limit := int32(56) // int32 | How many events to return. (optional) (default to 50)
+	offset := int32(56) // int32 | How many matching events to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.EventsAPI.EventsGet(context.Background()).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.EventsAPI.EventsGet(context.Background()).EventTypes(eventTypes).From(from).To(to).OrderBy(orderBy).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `EventsGet`: []RecipientEvent
+	// response from `EventsGet`: EventDetailsListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsGet`: %v\n", resp)
 }
 ```
@@ -530,16 +544,17 @@ Other parameters are passed through a pointer to a apiEventsGetRequest struct vi
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **eventTypes** | [**[]EventType**](EventType.md) | Types of Events to return | 
- **from** | **time.Time** | Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **time.Time** | Ending date for search in YYYY-MM-DDThh:mm:ss format. | 
- **orderBy** | [**EventsOrderBy**](EventsOrderBy.md) |  | [default to &quot;DateDescending&quot;]
- **limit** | **int32** | How many items to load. Maximum for this request is 1000 items | 
- **offset** | **int32** | How many items should be returned ahead. | 
+ **eventTypes** | [**[]EventType**](EventType.md) | Event types to include. Omit to include every public event type. | 
+ **from** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to start the range. | 
+ **to** | **time.Time** | Inclusive RFC 3339 UTC timestamp ending in Z at which to end the range. | 
+ **orderBy** | [**EventOrderBy**](EventOrderBy.md) | Ordering for event timestamps. | [default to &quot;DateDescending&quot;]
+ **limit** | **int32** | How many events to return. | [default to 50]
+ **offset** | **int32** | How many matching events to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]RecipientEvent**](RecipientEvent.md)
+[**EventDetailsListApi5Envelope**](EventDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -548,7 +563,79 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../README.md#documentation-for-models)
+[[Back to README]](../README.md)
+
+
+## EventsMessagesByMsgidGet
+
+> MessageEventHistoryApi5Envelope EventsMessagesByMsgidGet(ctx, msgid).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
+
+Load Message Event History
+
+
+
+### Example
+
+```go
+package main
+
+import (
+	"context"
+	"fmt"
+	"os"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
+)
+
+func main() {
+	msgid := "msgid_example" // string | Message identifier returned when the email was sent.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
+
+	configuration := openapiclient.NewConfiguration()
+	apiClient := openapiclient.NewAPIClient(configuration)
+	resp, r, err := apiClient.EventsAPI.EventsMessagesByMsgidGet(context.Background(), msgid).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error when calling `EventsAPI.EventsMessagesByMsgidGet``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
+	}
+	// response from `EventsMessagesByMsgidGet`: MessageEventHistoryApi5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `EventsAPI.EventsMessagesByMsgidGet`: %v\n", resp)
+}
+```
+
+### Path Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
+**msgid** | **string** | Message identifier returned when the email was sent. | 
+
+### Other Parameters
+
+Other parameters are passed through a pointer to a apiEventsMessagesByMsgidGetRequest struct via the builder pattern
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
+
+### Return type
+
+[**MessageEventHistoryApi5Envelope**](MessageEventHistoryApi5Envelope.md)
+
+### Authorization
+
+[apikey](../README.md#apikey)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
