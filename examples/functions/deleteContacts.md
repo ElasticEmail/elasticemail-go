@@ -17,7 +17,7 @@ Create a project and add the Elastic Email Go library:
 ```bash
 mkdir ee-example && cd ee-example
 go mod init example.com/ee-example
-go get github.com/elasticemail/elasticemail-go/v4@latest
+go get github.com/elasticemail/elasticemail-go/v5@latest
 ```
 
 Create a file named `deleteContacts.go` and open it in your editor.
@@ -47,18 +47,17 @@ ctx := context.WithValue(context.Background(), ElasticEmail.ContextAPIKeys,
 	})
 ```
 
-List the emails of the contacts to delete. You can pass a rule (`SetRule`) instead of emails, but not both.
+List the emails of the contacts to delete. To delete the contacts that match a rule instead, call `ContactsAPI.ContactsDeleteByRulePost` with a `ContactSelectionByRule`.
 
 ```go
-payload := ElasticEmail.NewEmailsPayload()
-payload.SetEmails([]string{"johnsmith@domain.com"})
+payload := ElasticEmail.NewContactSelectionByEmails([]string{"johnsmith@domain.com"})
 ```
 
 Call `ContactsAPI.ContactsDeletePost`.
 
 ```go
-httpRes, err := client.ContactsAPI.ContactsDeletePost(ctx).
-	EmailsPayload(*payload).
+_, httpRes, err := client.ContactsAPI.ContactsDeletePost(ctx).
+	ContactSelectionByEmails(*payload).
 	Execute()
 if err != nil {
 	fail(err, httpRes)
@@ -66,7 +65,7 @@ if err != nil {
 fmt.Println("Contacts deleted.")
 ```
 
-`fail` prints the error message Elastic Email returned (or the network error) and exits.
+`fail` prints the HTTP status and the problem `code` and `detail` Elastic Email returned (or the network error) and exits.
 
 ## The whole code to copy and paste
 
@@ -88,7 +87,7 @@ import (
 	"net/http"
 	"os"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -103,11 +102,10 @@ func main() {
 			"apikey": {Key: apiKey},
 		})
 
-	payload := ElasticEmail.NewEmailsPayload()
-	payload.SetEmails([]string{"johnsmith@domain.com"})
+	payload := ElasticEmail.NewContactSelectionByEmails([]string{"johnsmith@domain.com"})
 
-	httpRes, err := client.ContactsAPI.ContactsDeletePost(ctx).
-		EmailsPayload(*payload).
+	_, httpRes, err := client.ContactsAPI.ContactsDeletePost(ctx).
+		ContactSelectionByEmails(*payload).
 		Execute()
 	if err != nil {
 		fail(err, httpRes)
@@ -116,9 +114,13 @@ func main() {
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

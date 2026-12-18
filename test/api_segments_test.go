@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_SegmentsAPIService(t *testing.T) {
@@ -22,26 +22,13 @@ func Test_ElasticEmail_SegmentsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test SegmentsAPIService SegmentsByNameDelete", func(t *testing.T) {
+	t.Run("Test SegmentsAPIService SegmentsBySegmentnameDelete", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var name string
+		var segmentName string
 
-		httpRes, err := apiClient.SegmentsAPI.SegmentsByNameDelete(context.Background(), name).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test SegmentsAPIService SegmentsByNameGet", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var name string
-
-		resp, httpRes, err := apiClient.SegmentsAPI.SegmentsByNameGet(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.SegmentsAPI.SegmentsBySegmentnameDelete(context.Background(), segmentName).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -49,13 +36,27 @@ func Test_ElasticEmail_SegmentsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SegmentsAPIService SegmentsByNamePut", func(t *testing.T) {
+	t.Run("Test SegmentsAPIService SegmentsBySegmentnameGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var name string
+		var segmentName string
 
-		resp, httpRes, err := apiClient.SegmentsAPI.SegmentsByNamePut(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.SegmentsAPI.SegmentsBySegmentnameGet(context.Background(), segmentName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test SegmentsAPIService SegmentsBySegmentnamePatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var segmentName string
+
+		resp, httpRes, err := apiClient.SegmentsAPI.SegmentsBySegmentnamePatch(context.Background(), segmentName).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

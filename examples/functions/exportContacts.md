@@ -17,7 +17,7 @@ Create a project and add the Elastic Email Go library:
 ```bash
 mkdir ee-example && cd ee-example
 go mod init example.com/ee-example
-go get github.com/elasticemail/elasticemail-go/v4@latest
+go get github.com/elasticemail/elasticemail-go/v5@latest
 ```
 
 Create a file named `exportContacts.go` and open it in your editor.
@@ -47,22 +47,22 @@ ctx := context.WithValue(context.Background(), ElasticEmail.ContextAPIKeys,
 	})
 ```
 
-Call `ContactsAPI.ContactsExportPost` with the file format (`Csv`, `Xml` or `Json`), the compression (`None` or `Zip`) and a file name. To export only some contacts, add `Emails([]string{...})` or `Rule("Status = Engaged")`. The response holds the download link and the export ID.
+Call `ContactsAPI.ContactsExportAllPost` with the file format (`Csv`, `Xml` or `Json`), the compression (`None` or `Zip`) and a file name. To export only some contacts, call `ContactsExportPost` with a `ContactSelectionByEmails`, or `ContactsExportByRulePost` with a rule such as `Status = Engaged`. The response's `data` holds the download link and the export ID.
 
 ```go
-result, httpRes, err := client.ContactsAPI.ContactsExportPost(ctx).
-	FileFormat(ElasticEmail.EXPORTFILEFORMATS_CSV).
-	CompressionFormat(ElasticEmail.COMPRESSIONFORMAT_NONE).
+result, httpRes, err := client.ContactsAPI.ContactsExportAllPost(ctx).
+	FileFormat(ElasticEmail.CONTACTEXPORTFILEFORMAT_CSV).
+	CompressionFormat(ElasticEmail.CONTACTEXPORTCOMPRESSIONFORMAT_NONE).
 	FileName("exported.csv").
 	Execute()
 if err != nil {
 	fail(err, httpRes)
 }
-out, _ := json.MarshalIndent(result, "", "  ")
+out, _ := json.MarshalIndent(result.GetData(), "", "  ")
 fmt.Println(string(out))
 ```
 
-`fail` prints the error message Elastic Email returned (or the network error) and exits.
+`fail` prints the HTTP status and the problem `code` and `detail` Elastic Email returned (or the network error) and exits.
 
 ## The whole code to copy and paste
 
@@ -71,7 +71,7 @@ fmt.Println(string(out))
 
 // Export Contacts
 // Exports your contacts to a CSV file and prints the download link.
-// Optional filters: Emails (a list of addresses) or Rule (a query such as "Status = Engaged").
+// To export only some contacts, use ContactsExportPost (a list of addresses) or ContactsExportByRulePost (a rule such as "Status = Engaged").
 //
 // Required access level: Export
 package main
@@ -85,7 +85,7 @@ import (
 	"net/http"
 	"os"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -100,22 +100,26 @@ func main() {
 			"apikey": {Key: apiKey},
 		})
 
-	result, httpRes, err := client.ContactsAPI.ContactsExportPost(ctx).
-		FileFormat(ElasticEmail.EXPORTFILEFORMATS_CSV).
-		CompressionFormat(ElasticEmail.COMPRESSIONFORMAT_NONE).
+	result, httpRes, err := client.ContactsAPI.ContactsExportAllPost(ctx).
+		FileFormat(ElasticEmail.CONTACTEXPORTFILEFORMAT_CSV).
+		CompressionFormat(ElasticEmail.CONTACTEXPORTCOMPRESSIONFORMAT_NONE).
 		FileName("exported.csv").
 		Execute()
 	if err != nil {
 		fail(err, httpRes)
 	}
-	out, _ := json.MarshalIndent(result, "", "  ")
+	out, _ := json.MarshalIndent(result.GetData(), "", "  ")
 	fmt.Println(string(out))
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

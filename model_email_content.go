@@ -3,7 +3,7 @@ Elastic Email REST API
 
 This API is based on the REST API architecture, allowing the user to easily manage their data with this resource-based approach.    Every API call is established on which specific request type (GET, POST, PUT, DELETE) will be used.    The API has a limit of 20 concurrent connections and a hard timeout of 600 seconds per request.    To start using this API, you will need your Access Token (available <a target='_blank' href='https://app.elasticemail.com/marketing/settings/new/manage-api'>here</a>). Remember to keep it safe. Required access levels are listed in the given request’s description.    Downloadable library clients can be found in our Github repository <a target='_blank' href='https://github.com/ElasticEmail?tab=repositories&q=%22rest+api%22+in%3Areadme'>here</a>
 
-API version: 4.0.0
+API version: 5.0.0
 Contact: support@elasticemail.com
 */
 
@@ -13,49 +13,42 @@ package ElasticEmail
 
 import (
 	"encoding/json"
-	"bytes"
-	"fmt"
 )
 
 // checks if the EmailContent type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &EmailContent{}
 
-// EmailContent Proper e-mail content
+// EmailContent What an email says and who it is from. Give a Body, a TemplateName, or both.
 type EmailContent struct {
-	// List of e-mail body parts, with user-provided MIME types (text/html, text/plain etc)
-	Body []BodyPart `json:"Body,omitempty"`
-	// A key-value collection of custom merge fields, shared between recipients. Should be used in e-mail body like so: {firstname}, {lastname} etc.
-	Merge *map[string]string `json:"Merge,omitempty"`
-	// Attachments provided by sending binary data
-	Attachments []MessageAttachment `json:"Attachments,omitempty"`
-	// A key-value collection of custom e-mail headers.
-	Headers *map[string]string `json:"Headers,omitempty"`
-	// Postback header.
-	Postback *string `json:"Postback,omitempty"`
-	// E-mail with an optional name to be used as the envelope from address (e.g.: John Doe <email@domain.com>)
-	EnvelopeFrom *string `json:"EnvelopeFrom,omitempty"`
-	// Your e-mail with an optional name (e.g.: John Doe <email@domain.com>)
-	From string `json:"From"`
-	// To what addresses should the recipients reply to (e.g. John Doe <email@domain.com>)
+	// The sender, with an optional name, e.g. John Doe <john@example.com>. Its domain must be verified on the account. May be left out when TemplateName names a template that has a sender.
+	From *string `json:"From,omitempty"`
+	// Where replies go, with an optional name, e.g. Support <support@example.com>.
 	ReplyTo *string `json:"ReplyTo,omitempty"`
-	// Default subject of email.
+	// The subject line.
 	Subject *string `json:"Subject,omitempty"`
-	// Name of template.
+	// Name of a template on the account to send. Body parts given as well replace the template's own.
 	TemplateName *string `json:"TemplateName,omitempty"`
-	// Names of previously uploaded files that should be sent as downloadable attachments
+	// The body, at most one part of each type.
+	Body []EmailBodyPart `json:"Body,omitempty"`
+	// Merge fields shared by every recipient, used in the content as {name}.
+	Merge []EmailMergeField `json:"Merge,omitempty"`
+	// Custom email headers.
+	Headers []EmailHeader `json:"Headers,omitempty"`
+	// Value returned in the email's delivery notifications, to tie them to this send.
+	Postback *string `json:"Postback,omitempty"`
+	// The envelope (return-path) sender, with an optional name, when it should differ from From.
+	EnvelopeFrom *string `json:"EnvelopeFrom,omitempty"`
+	// Names of files already uploaded to the account, to attach. Files sent with the request itself go as parts of the operation that takes attachments, never here.
 	AttachFiles []string `json:"AttachFiles,omitempty"`
-	Utm *Utm `json:"Utm,omitempty"`
+	Utm *EmailUtm `json:"Utm,omitempty"`
 }
-
-type _EmailContent EmailContent
 
 // NewEmailContent instantiates a new EmailContent object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEmailContent(from string) *EmailContent {
+func NewEmailContent() *EmailContent {
 	this := EmailContent{}
-	this.From = from
 	return &this
 }
 
@@ -67,220 +60,36 @@ func NewEmailContentWithDefaults() *EmailContent {
 	return &this
 }
 
-// GetBody returns the Body field value if set, zero value otherwise.
-func (o *EmailContent) GetBody() []BodyPart {
-	if o == nil || IsNil(o.Body) {
-		var ret []BodyPart
-		return ret
-	}
-	return o.Body
-}
-
-// GetBodyOk returns a tuple with the Body field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *EmailContent) GetBodyOk() ([]BodyPart, bool) {
-	if o == nil || IsNil(o.Body) {
-		return nil, false
-	}
-	return o.Body, true
-}
-
-// HasBody returns a boolean if a field has been set.
-func (o *EmailContent) HasBody() bool {
-	if o != nil && !IsNil(o.Body) {
-		return true
-	}
-
-	return false
-}
-
-// SetBody gets a reference to the given []BodyPart and assigns it to the Body field.
-func (o *EmailContent) SetBody(v []BodyPart) {
-	o.Body = v
-}
-
-// GetMerge returns the Merge field value if set, zero value otherwise.
-func (o *EmailContent) GetMerge() map[string]string {
-	if o == nil || IsNil(o.Merge) {
-		var ret map[string]string
-		return ret
-	}
-	return *o.Merge
-}
-
-// GetMergeOk returns a tuple with the Merge field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *EmailContent) GetMergeOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Merge) {
-		return nil, false
-	}
-	return o.Merge, true
-}
-
-// HasMerge returns a boolean if a field has been set.
-func (o *EmailContent) HasMerge() bool {
-	if o != nil && !IsNil(o.Merge) {
-		return true
-	}
-
-	return false
-}
-
-// SetMerge gets a reference to the given map[string]string and assigns it to the Merge field.
-func (o *EmailContent) SetMerge(v map[string]string) {
-	o.Merge = &v
-}
-
-// GetAttachments returns the Attachments field value if set, zero value otherwise.
-func (o *EmailContent) GetAttachments() []MessageAttachment {
-	if o == nil || IsNil(o.Attachments) {
-		var ret []MessageAttachment
-		return ret
-	}
-	return o.Attachments
-}
-
-// GetAttachmentsOk returns a tuple with the Attachments field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *EmailContent) GetAttachmentsOk() ([]MessageAttachment, bool) {
-	if o == nil || IsNil(o.Attachments) {
-		return nil, false
-	}
-	return o.Attachments, true
-}
-
-// HasAttachments returns a boolean if a field has been set.
-func (o *EmailContent) HasAttachments() bool {
-	if o != nil && !IsNil(o.Attachments) {
-		return true
-	}
-
-	return false
-}
-
-// SetAttachments gets a reference to the given []MessageAttachment and assigns it to the Attachments field.
-func (o *EmailContent) SetAttachments(v []MessageAttachment) {
-	o.Attachments = v
-}
-
-// GetHeaders returns the Headers field value if set, zero value otherwise.
-func (o *EmailContent) GetHeaders() map[string]string {
-	if o == nil || IsNil(o.Headers) {
-		var ret map[string]string
-		return ret
-	}
-	return *o.Headers
-}
-
-// GetHeadersOk returns a tuple with the Headers field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *EmailContent) GetHeadersOk() (*map[string]string, bool) {
-	if o == nil || IsNil(o.Headers) {
-		return nil, false
-	}
-	return o.Headers, true
-}
-
-// HasHeaders returns a boolean if a field has been set.
-func (o *EmailContent) HasHeaders() bool {
-	if o != nil && !IsNil(o.Headers) {
-		return true
-	}
-
-	return false
-}
-
-// SetHeaders gets a reference to the given map[string]string and assigns it to the Headers field.
-func (o *EmailContent) SetHeaders(v map[string]string) {
-	o.Headers = &v
-}
-
-// GetPostback returns the Postback field value if set, zero value otherwise.
-func (o *EmailContent) GetPostback() string {
-	if o == nil || IsNil(o.Postback) {
-		var ret string
-		return ret
-	}
-	return *o.Postback
-}
-
-// GetPostbackOk returns a tuple with the Postback field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *EmailContent) GetPostbackOk() (*string, bool) {
-	if o == nil || IsNil(o.Postback) {
-		return nil, false
-	}
-	return o.Postback, true
-}
-
-// HasPostback returns a boolean if a field has been set.
-func (o *EmailContent) HasPostback() bool {
-	if o != nil && !IsNil(o.Postback) {
-		return true
-	}
-
-	return false
-}
-
-// SetPostback gets a reference to the given string and assigns it to the Postback field.
-func (o *EmailContent) SetPostback(v string) {
-	o.Postback = &v
-}
-
-// GetEnvelopeFrom returns the EnvelopeFrom field value if set, zero value otherwise.
-func (o *EmailContent) GetEnvelopeFrom() string {
-	if o == nil || IsNil(o.EnvelopeFrom) {
-		var ret string
-		return ret
-	}
-	return *o.EnvelopeFrom
-}
-
-// GetEnvelopeFromOk returns a tuple with the EnvelopeFrom field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *EmailContent) GetEnvelopeFromOk() (*string, bool) {
-	if o == nil || IsNil(o.EnvelopeFrom) {
-		return nil, false
-	}
-	return o.EnvelopeFrom, true
-}
-
-// HasEnvelopeFrom returns a boolean if a field has been set.
-func (o *EmailContent) HasEnvelopeFrom() bool {
-	if o != nil && !IsNil(o.EnvelopeFrom) {
-		return true
-	}
-
-	return false
-}
-
-// SetEnvelopeFrom gets a reference to the given string and assigns it to the EnvelopeFrom field.
-func (o *EmailContent) SetEnvelopeFrom(v string) {
-	o.EnvelopeFrom = &v
-}
-
-// GetFrom returns the From field value
+// GetFrom returns the From field value if set, zero value otherwise.
 func (o *EmailContent) GetFrom() string {
-	if o == nil {
+	if o == nil || IsNil(o.From) {
 		var ret string
 		return ret
 	}
-
-	return o.From
+	return *o.From
 }
 
-// GetFromOk returns a tuple with the From field value
+// GetFromOk returns a tuple with the From field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *EmailContent) GetFromOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.From) {
 		return nil, false
 	}
-	return &o.From, true
+	return o.From, true
 }
 
-// SetFrom sets field value
+// HasFrom returns a boolean if a field has been set.
+func (o *EmailContent) HasFrom() bool {
+	if o != nil && !IsNil(o.From) {
+		return true
+	}
+
+	return false
+}
+
+// SetFrom gets a reference to the given string and assigns it to the From field.
 func (o *EmailContent) SetFrom(v string) {
-	o.From = v
+	o.From = &v
 }
 
 // GetReplyTo returns the ReplyTo field value if set, zero value otherwise.
@@ -379,6 +188,166 @@ func (o *EmailContent) SetTemplateName(v string) {
 	o.TemplateName = &v
 }
 
+// GetBody returns the Body field value if set, zero value otherwise.
+func (o *EmailContent) GetBody() []EmailBodyPart {
+	if o == nil || IsNil(o.Body) {
+		var ret []EmailBodyPart
+		return ret
+	}
+	return o.Body
+}
+
+// GetBodyOk returns a tuple with the Body field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EmailContent) GetBodyOk() ([]EmailBodyPart, bool) {
+	if o == nil || IsNil(o.Body) {
+		return nil, false
+	}
+	return o.Body, true
+}
+
+// HasBody returns a boolean if a field has been set.
+func (o *EmailContent) HasBody() bool {
+	if o != nil && !IsNil(o.Body) {
+		return true
+	}
+
+	return false
+}
+
+// SetBody gets a reference to the given []EmailBodyPart and assigns it to the Body field.
+func (o *EmailContent) SetBody(v []EmailBodyPart) {
+	o.Body = v
+}
+
+// GetMerge returns the Merge field value if set, zero value otherwise.
+func (o *EmailContent) GetMerge() []EmailMergeField {
+	if o == nil || IsNil(o.Merge) {
+		var ret []EmailMergeField
+		return ret
+	}
+	return o.Merge
+}
+
+// GetMergeOk returns a tuple with the Merge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EmailContent) GetMergeOk() ([]EmailMergeField, bool) {
+	if o == nil || IsNil(o.Merge) {
+		return nil, false
+	}
+	return o.Merge, true
+}
+
+// HasMerge returns a boolean if a field has been set.
+func (o *EmailContent) HasMerge() bool {
+	if o != nil && !IsNil(o.Merge) {
+		return true
+	}
+
+	return false
+}
+
+// SetMerge gets a reference to the given []EmailMergeField and assigns it to the Merge field.
+func (o *EmailContent) SetMerge(v []EmailMergeField) {
+	o.Merge = v
+}
+
+// GetHeaders returns the Headers field value if set, zero value otherwise.
+func (o *EmailContent) GetHeaders() []EmailHeader {
+	if o == nil || IsNil(o.Headers) {
+		var ret []EmailHeader
+		return ret
+	}
+	return o.Headers
+}
+
+// GetHeadersOk returns a tuple with the Headers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EmailContent) GetHeadersOk() ([]EmailHeader, bool) {
+	if o == nil || IsNil(o.Headers) {
+		return nil, false
+	}
+	return o.Headers, true
+}
+
+// HasHeaders returns a boolean if a field has been set.
+func (o *EmailContent) HasHeaders() bool {
+	if o != nil && !IsNil(o.Headers) {
+		return true
+	}
+
+	return false
+}
+
+// SetHeaders gets a reference to the given []EmailHeader and assigns it to the Headers field.
+func (o *EmailContent) SetHeaders(v []EmailHeader) {
+	o.Headers = v
+}
+
+// GetPostback returns the Postback field value if set, zero value otherwise.
+func (o *EmailContent) GetPostback() string {
+	if o == nil || IsNil(o.Postback) {
+		var ret string
+		return ret
+	}
+	return *o.Postback
+}
+
+// GetPostbackOk returns a tuple with the Postback field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EmailContent) GetPostbackOk() (*string, bool) {
+	if o == nil || IsNil(o.Postback) {
+		return nil, false
+	}
+	return o.Postback, true
+}
+
+// HasPostback returns a boolean if a field has been set.
+func (o *EmailContent) HasPostback() bool {
+	if o != nil && !IsNil(o.Postback) {
+		return true
+	}
+
+	return false
+}
+
+// SetPostback gets a reference to the given string and assigns it to the Postback field.
+func (o *EmailContent) SetPostback(v string) {
+	o.Postback = &v
+}
+
+// GetEnvelopeFrom returns the EnvelopeFrom field value if set, zero value otherwise.
+func (o *EmailContent) GetEnvelopeFrom() string {
+	if o == nil || IsNil(o.EnvelopeFrom) {
+		var ret string
+		return ret
+	}
+	return *o.EnvelopeFrom
+}
+
+// GetEnvelopeFromOk returns a tuple with the EnvelopeFrom field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EmailContent) GetEnvelopeFromOk() (*string, bool) {
+	if o == nil || IsNil(o.EnvelopeFrom) {
+		return nil, false
+	}
+	return o.EnvelopeFrom, true
+}
+
+// HasEnvelopeFrom returns a boolean if a field has been set.
+func (o *EmailContent) HasEnvelopeFrom() bool {
+	if o != nil && !IsNil(o.EnvelopeFrom) {
+		return true
+	}
+
+	return false
+}
+
+// SetEnvelopeFrom gets a reference to the given string and assigns it to the EnvelopeFrom field.
+func (o *EmailContent) SetEnvelopeFrom(v string) {
+	o.EnvelopeFrom = &v
+}
+
 // GetAttachFiles returns the AttachFiles field value if set, zero value otherwise.
 func (o *EmailContent) GetAttachFiles() []string {
 	if o == nil || IsNil(o.AttachFiles) {
@@ -412,9 +381,9 @@ func (o *EmailContent) SetAttachFiles(v []string) {
 }
 
 // GetUtm returns the Utm field value if set, zero value otherwise.
-func (o *EmailContent) GetUtm() Utm {
+func (o *EmailContent) GetUtm() EmailUtm {
 	if o == nil || IsNil(o.Utm) {
-		var ret Utm
+		var ret EmailUtm
 		return ret
 	}
 	return *o.Utm
@@ -422,7 +391,7 @@ func (o *EmailContent) GetUtm() Utm {
 
 // GetUtmOk returns a tuple with the Utm field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *EmailContent) GetUtmOk() (*Utm, bool) {
+func (o *EmailContent) GetUtmOk() (*EmailUtm, bool) {
 	if o == nil || IsNil(o.Utm) {
 		return nil, false
 	}
@@ -438,8 +407,8 @@ func (o *EmailContent) HasUtm() bool {
 	return false
 }
 
-// SetUtm gets a reference to the given Utm and assigns it to the Utm field.
-func (o *EmailContent) SetUtm(v Utm) {
+// SetUtm gets a reference to the given EmailUtm and assigns it to the Utm field.
+func (o *EmailContent) SetUtm(v EmailUtm) {
 	o.Utm = &v
 }
 
@@ -453,14 +422,23 @@ func (o EmailContent) MarshalJSON() ([]byte, error) {
 
 func (o EmailContent) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.From) {
+		toSerialize["From"] = o.From
+	}
+	if !IsNil(o.ReplyTo) {
+		toSerialize["ReplyTo"] = o.ReplyTo
+	}
+	if !IsNil(o.Subject) {
+		toSerialize["Subject"] = o.Subject
+	}
+	if !IsNil(o.TemplateName) {
+		toSerialize["TemplateName"] = o.TemplateName
+	}
 	if !IsNil(o.Body) {
 		toSerialize["Body"] = o.Body
 	}
 	if !IsNil(o.Merge) {
 		toSerialize["Merge"] = o.Merge
-	}
-	if !IsNil(o.Attachments) {
-		toSerialize["Attachments"] = o.Attachments
 	}
 	if !IsNil(o.Headers) {
 		toSerialize["Headers"] = o.Headers
@@ -471,16 +449,6 @@ func (o EmailContent) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.EnvelopeFrom) {
 		toSerialize["EnvelopeFrom"] = o.EnvelopeFrom
 	}
-	toSerialize["From"] = o.From
-	if !IsNil(o.ReplyTo) {
-		toSerialize["ReplyTo"] = o.ReplyTo
-	}
-	if !IsNil(o.Subject) {
-		toSerialize["Subject"] = o.Subject
-	}
-	if !IsNil(o.TemplateName) {
-		toSerialize["TemplateName"] = o.TemplateName
-	}
 	if !IsNil(o.AttachFiles) {
 		toSerialize["AttachFiles"] = o.AttachFiles
 	}
@@ -488,43 +456,6 @@ func (o EmailContent) ToMap() (map[string]interface{}, error) {
 		toSerialize["Utm"] = o.Utm
 	}
 	return toSerialize, nil
-}
-
-func (o *EmailContent) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"From",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err;
-	}
-
-	for _, requiredProperty := range(requiredProperties) {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varEmailContent := _EmailContent{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varEmailContent)
-
-	if err != nil {
-		return err
-	}
-
-	*o = EmailContent(varEmailContent)
-
-	return err
 }
 
 type NullableEmailContent struct {

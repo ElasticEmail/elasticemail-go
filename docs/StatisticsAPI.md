@@ -1,22 +1,22 @@
 # \StatisticsAPI
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**StatisticsCampaignsByNameGet**](StatisticsAPI.md#StatisticsCampaignsByNameGet) | **Get** /statistics/campaigns/{name} | Load Campaign Stats
-[**StatisticsCampaignsGet**](StatisticsAPI.md#StatisticsCampaignsGet) | **Get** /statistics/campaigns | Load Campaigns Stats
-[**StatisticsChannelsByNameGet**](StatisticsAPI.md#StatisticsChannelsByNameGet) | **Get** /statistics/channels/{name} | Load Channel Stats
-[**StatisticsChannelsGet**](StatisticsAPI.md#StatisticsChannelsGet) | **Get** /statistics/channels | Load Channels Stats
-[**StatisticsGet**](StatisticsAPI.md#StatisticsGet) | **Get** /statistics | Load Statistics
+[**StatisticsCampaignsByNameGet**](StatisticsAPI.md#StatisticsCampaignsByNameGet) | **Get** /statistics/campaigns/{name} | Load Campaign Statistics
+[**StatisticsCampaignsGet**](StatisticsAPI.md#StatisticsCampaignsGet) | **Get** /statistics/campaigns | List Campaign Statistics
+[**StatisticsChannelsByNameGet**](StatisticsAPI.md#StatisticsChannelsByNameGet) | **Get** /statistics/channels/{name} | Load Channel Statistics
+[**StatisticsChannelsGet**](StatisticsAPI.md#StatisticsChannelsGet) | **Get** /statistics/channels | List Channel Statistics
+[**StatisticsGet**](StatisticsAPI.md#StatisticsGet) | **Get** /statistics | Load Account Statistics
 
 
 
 ## StatisticsCampaignsByNameGet
 
-> ChannelLogStatusSummary StatisticsCampaignsByNameGet(ctx, name).Execute()
+> ChannelStatisticsSummaryApi5Envelope StatisticsCampaignsByNameGet(ctx, name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Campaign Stats
+Load Campaign Statistics
 
 
 
@@ -29,20 +29,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | The name of the campaign to get.
+	name := "name_example" // string | Name of the campaign to retrieve.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StatisticsAPI.StatisticsCampaignsByNameGet(context.Background(), name).Execute()
+	resp, r, err := apiClient.StatisticsAPI.StatisticsCampaignsByNameGet(context.Background(), name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticsAPI.StatisticsCampaignsByNameGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `StatisticsCampaignsByNameGet`: ChannelLogStatusSummary
+	// response from `StatisticsCampaignsByNameGet`: ChannelStatisticsSummaryApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `StatisticsAPI.StatisticsCampaignsByNameGet`: %v\n", resp)
 }
 ```
@@ -53,7 +54,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | The name of the campaign to get. | 
+**name** | **string** | Name of the campaign to retrieve. | 
 
 ### Other Parameters
 
@@ -63,10 +64,11 @@ Other parameters are passed through a pointer to a apiStatisticsCampaignsByNameG
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -75,7 +77,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -84,9 +86,9 @@ Name | Type | Description  | Notes
 
 ## StatisticsCampaignsGet
 
-> []ChannelLogStatusSummary StatisticsCampaignsGet(ctx).Limit(limit).Offset(offset).Execute()
+> ChannelStatisticsSummaryListApi5Envelope StatisticsCampaignsGet(ctx).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Campaigns Stats
+List Campaign Statistics
 
 
 
@@ -99,21 +101,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	limit := int32(100) // int32 | Maximum number of returned items. (optional)
-	offset := int32(20) // int32 | How many items should be returned ahead. (optional)
+	limit := int32(56) // int32 | How many campaign statistics to return. (optional) (default to 50)
+	offset := int32(56) // int32 | How many campaign statistics to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StatisticsAPI.StatisticsCampaignsGet(context.Background()).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.StatisticsAPI.StatisticsCampaignsGet(context.Background()).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticsAPI.StatisticsCampaignsGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `StatisticsCampaignsGet`: []ChannelLogStatusSummary
+	// response from `StatisticsCampaignsGet`: ChannelStatisticsSummaryListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `StatisticsAPI.StatisticsCampaignsGet`: %v\n", resp)
 }
 ```
@@ -129,12 +132,13 @@ Other parameters are passed through a pointer to a apiStatisticsCampaignsGetRequ
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** | Maximum number of returned items. | 
- **offset** | **int32** | How many items should be returned ahead. | 
+ **limit** | **int32** | How many campaign statistics to return. | [default to 50]
+ **offset** | **int32** | How many campaign statistics to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -143,7 +147,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -152,9 +156,9 @@ Name | Type | Description  | Notes
 
 ## StatisticsChannelsByNameGet
 
-> ChannelLogStatusSummary StatisticsChannelsByNameGet(ctx, name).Execute()
+> ChannelStatisticsSummaryApi5Envelope StatisticsChannelsByNameGet(ctx, name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Channel Stats
+Load Channel Statistics
 
 
 
@@ -167,20 +171,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	name := "name_example" // string | The name of the channel to get.
+	name := "name_example" // string | Name of the channel to retrieve.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StatisticsAPI.StatisticsChannelsByNameGet(context.Background(), name).Execute()
+	resp, r, err := apiClient.StatisticsAPI.StatisticsChannelsByNameGet(context.Background(), name).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticsAPI.StatisticsChannelsByNameGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `StatisticsChannelsByNameGet`: ChannelLogStatusSummary
+	// response from `StatisticsChannelsByNameGet`: ChannelStatisticsSummaryApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `StatisticsAPI.StatisticsChannelsByNameGet`: %v\n", resp)
 }
 ```
@@ -191,7 +196,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**name** | **string** | The name of the channel to get. | 
+**name** | **string** | Name of the channel to retrieve. | 
 
 ### Other Parameters
 
@@ -201,10 +206,11 @@ Other parameters are passed through a pointer to a apiStatisticsChannelsByNameGe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryApi5Envelope**](ChannelStatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -213,7 +219,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -222,9 +228,9 @@ Name | Type | Description  | Notes
 
 ## StatisticsChannelsGet
 
-> []ChannelLogStatusSummary StatisticsChannelsGet(ctx).Limit(limit).Offset(offset).Execute()
+> ChannelStatisticsSummaryListApi5Envelope StatisticsChannelsGet(ctx).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Channels Stats
+List Channel Statistics
 
 
 
@@ -237,21 +243,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	limit := int32(100) // int32 | Maximum number of returned items. (optional)
-	offset := int32(20) // int32 | How many items should be returned ahead. (optional)
+	limit := int32(56) // int32 | How many channel statistics to return. (optional) (default to 50)
+	offset := int32(56) // int32 | How many channel statistics to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StatisticsAPI.StatisticsChannelsGet(context.Background()).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.StatisticsAPI.StatisticsChannelsGet(context.Background()).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticsAPI.StatisticsChannelsGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `StatisticsChannelsGet`: []ChannelLogStatusSummary
+	// response from `StatisticsChannelsGet`: ChannelStatisticsSummaryListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `StatisticsAPI.StatisticsChannelsGet`: %v\n", resp)
 }
 ```
@@ -267,12 +274,13 @@ Other parameters are passed through a pointer to a apiStatisticsChannelsGetReque
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** | Maximum number of returned items. | 
- **offset** | **int32** | How many items should be returned ahead. | 
+ **limit** | **int32** | How many channel statistics to return. | [default to 50]
+ **offset** | **int32** | How many channel statistics to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]ChannelLogStatusSummary**](ChannelLogStatusSummary.md)
+[**ChannelStatisticsSummaryListApi5Envelope**](ChannelStatisticsSummaryListApi5Envelope.md)
 
 ### Authorization
 
@@ -281,7 +289,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -290,9 +298,9 @@ Name | Type | Description  | Notes
 
 ## StatisticsGet
 
-> LogStatusSummary StatisticsGet(ctx).From(from).To(to).Execute()
+> StatisticsSummaryApi5Envelope StatisticsGet(ctx).From(from).To(to).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load Statistics
+Load Account Statistics
 
 
 
@@ -306,21 +314,22 @@ import (
 	"fmt"
 	"os"
     "time"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	from := time.Now() // time.Time | Starting date for search in YYYY-MM-DDThh:mm:ss format.
-	to := time.Now() // time.Time | Ending date for search in YYYY-MM-DDThh:mm:ss format. (optional)
+	from := time.Now() // time.Time | UTC date and time. Its UTC calendar day is included as the first day in the range.
+	to := time.Now() // time.Time | Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from. (optional)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.StatisticsAPI.StatisticsGet(context.Background()).From(from).To(to).Execute()
+	resp, r, err := apiClient.StatisticsAPI.StatisticsGet(context.Background()).From(from).To(to).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `StatisticsAPI.StatisticsGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `StatisticsGet`: LogStatusSummary
+	// response from `StatisticsGet`: StatisticsSummaryApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `StatisticsAPI.StatisticsGet`: %v\n", resp)
 }
 ```
@@ -336,12 +345,13 @@ Other parameters are passed through a pointer to a apiStatisticsGetRequest struc
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **from** | **time.Time** | Starting date for search in YYYY-MM-DDThh:mm:ss format. | 
- **to** | **time.Time** | Ending date for search in YYYY-MM-DDThh:mm:ss format. | 
+ **from** | **time.Time** | UTC date and time. Its UTC calendar day is included as the first day in the range. | 
+ **to** | **time.Time** | Optional UTC date and time. Its UTC calendar day is included as the last day in the range; it must be later than from. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**LogStatusSummary**](LogStatusSummary.md)
+[**StatisticsSummaryApi5Envelope**](StatisticsSummaryApi5Envelope.md)
 
 ### Authorization
 
@@ -350,7 +360,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

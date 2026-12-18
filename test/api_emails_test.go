@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_EmailsAPIService(t *testing.T) {
@@ -22,13 +22,13 @@ func Test_ElasticEmail_EmailsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test EmailsAPIService EmailsByMsgidViewGet", func(t *testing.T) {
+	t.Run("Test EmailsAPIService EmailsByMessageidViewGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var msgid string
+		var messageId string
 
-		resp, httpRes, err := apiClient.EmailsAPI.EmailsByMsgidViewGet(context.Background(), msgid).Execute()
+		resp, httpRes, err := apiClient.EmailsAPI.EmailsByMessageidViewGet(context.Background(), messageId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -40,9 +40,9 @@ func Test_ElasticEmail_EmailsAPIService(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var transactionid string
+		var transactionId string
 
-		resp, httpRes, err := apiClient.EmailsAPI.EmailsByTransactionidStatusGet(context.Background(), transactionid).Execute()
+		resp, httpRes, err := apiClient.EmailsAPI.EmailsByTransactionidStatusGet(context.Background(), transactionId).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -50,11 +50,11 @@ func Test_ElasticEmail_EmailsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test EmailsAPIService EmailsMergefilePost", func(t *testing.T) {
+	t.Run("Test EmailsAPIService EmailsMergeFilePost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		resp, httpRes, err := apiClient.EmailsAPI.EmailsMergefilePost(context.Background()).Execute()
+		resp, httpRes, err := apiClient.EmailsAPI.EmailsMergeFilePost(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -79,6 +79,30 @@ func Test_ElasticEmail_EmailsAPIService(t *testing.T) {
 		t.Skip("skip test")  // remove to run test
 
 		resp, httpRes, err := apiClient.EmailsAPI.EmailsTransactionalPost(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EmailsAPIService EmailsTransactionalWithAttachmentsPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.EmailsAPI.EmailsTransactionalWithAttachmentsPost(context.Background()).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test EmailsAPIService EmailsWithAttachmentsPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		resp, httpRes, err := apiClient.EmailsAPI.EmailsWithAttachmentsPost(context.Background()).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

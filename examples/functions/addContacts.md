@@ -17,7 +17,7 @@ Create a project and add the Elastic Email Go library:
 ```bash
 mkdir ee-example && cd ee-example
 go mod init example.com/ee-example
-go get github.com/elasticemail/elasticemail-go/v4@latest
+go get github.com/elasticemail/elasticemail-go/v5@latest
 ```
 
 Create a file named `addContacts.go` and open it in your editor.
@@ -50,27 +50,33 @@ ctx := context.WithValue(context.Background(), ElasticEmail.ContextAPIKeys,
 Describe each contact: email address, status and optional details such as first and last name.
 
 ```go
-contact := ElasticEmail.NewContactPayload("johnsmith@domain.com")
+contact := ElasticEmail.NewContactToAdd("johnsmith@domain.com")
 contact.SetStatus(ElasticEmail.CONTACTSTATUS_ACTIVE)
 contact.SetFirstName("John")
 contact.SetLastName("Smith")
 ```
 
-Call `ContactsAPI.ContactsPost` with the contacts and, optionally, the names of the lists to add them to. Without list names the contacts are added to your account only. Print the added contacts.
+Put the contacts together with, optionally, the names of the lists to add them to. Without list names the contacts are added to your account only.
+
+```go
+contacts := ElasticEmail.NewContactsToAdd([]ElasticEmail.ContactToAdd{*contact})
+contacts.SetListNames([]string{"New list"})
+```
+
+Call `ContactsAPI.ContactsPost` and print the added contacts from the response's `data`.
 
 ```go
 result, httpRes, err := client.ContactsAPI.ContactsPost(ctx).
-	ContactPayload([]ElasticEmail.ContactPayload{*contact}).
-	Listnames([]string{"New list"}).
+	ContactsToAdd(*contacts).
 	Execute()
 if err != nil {
 	fail(err, httpRes)
 }
-out, _ := json.MarshalIndent(result, "", "  ")
+out, _ := json.MarshalIndent(result.GetData(), "", "  ")
 fmt.Println(string(out))
 ```
 
-`fail` prints the error message Elastic Email returned (or the network error) and exits.
+`fail` prints the HTTP status and the problem `code` and `detail` Elastic Email returned (or the network error) and exits.
 
 ## The whole code to copy and paste
 
@@ -92,7 +98,7 @@ import (
 	"net/http"
 	"os"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -107,26 +113,32 @@ func main() {
 			"apikey": {Key: apiKey},
 		})
 
-	contact := ElasticEmail.NewContactPayload("johnsmith@domain.com")
+	contact := ElasticEmail.NewContactToAdd("johnsmith@domain.com")
 	contact.SetStatus(ElasticEmail.CONTACTSTATUS_ACTIVE)
 	contact.SetFirstName("John")
 	contact.SetLastName("Smith")
 
+	contacts := ElasticEmail.NewContactsToAdd([]ElasticEmail.ContactToAdd{*contact})
+	contacts.SetListNames([]string{"New list"})
+
 	result, httpRes, err := client.ContactsAPI.ContactsPost(ctx).
-		ContactPayload([]ElasticEmail.ContactPayload{*contact}).
-		Listnames([]string{"New list"}).
+		ContactsToAdd(*contacts).
 		Execute()
 	if err != nil {
 		fail(err, httpRes)
 	}
-	out, _ := json.MarshalIndent(result, "", "  ")
+	out, _ := json.MarshalIndent(result.GetData(), "", "  ")
 	fmt.Println(string(out))
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

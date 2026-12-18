@@ -16,7 +16,7 @@ import (
 	"net/http"
 	"os"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -31,41 +31,49 @@ func main() {
 			"apikey": {Key: apiKey},
 		})
 
-	recipient := ElasticEmail.NewEmailRecipient("johnsmith@domain.com")
-	recipient.SetFields(map[string]string{"name": "John"})
+	name := ElasticEmail.NewEmailMergeField("name")
+	name.SetValue("John")
+	recipient := ElasticEmail.NewBulkEmailRecipient("johnsmith@domain.com")
+	recipient.SetFields([]ElasticEmail.EmailMergeField{*name})
 
-	html := ElasticEmail.NewBodyPart(ElasticEmail.BODYCONTENTTYPE_HTML)
+	html := ElasticEmail.NewEmailBodyPart(ElasticEmail.EMAILBODYTYPE_HTML)
 	html.SetContent("<strong>Hi {name}!</strong>")
 	html.SetCharset("utf-8")
-	text := ElasticEmail.NewBodyPart(ElasticEmail.BODYCONTENTTYPE_PLAIN_TEXT)
+	text := ElasticEmail.NewEmailBodyPart(ElasticEmail.EMAILBODYTYPE_PLAIN_TEXT)
 	text.SetContent("Hi {name}!")
 	text.SetCharset("utf-8")
 
-	content := ElasticEmail.NewEmailContent("myemail@domain.com")
+	content := ElasticEmail.NewEmailContent()
+	content.SetFrom("myemail@domain.com")
 	content.SetReplyTo("myemail@domain.com")
 	content.SetSubject("Example email")
-	content.SetBody([]ElasticEmail.BodyPart{*html, *text})
+	content.SetBody([]ElasticEmail.EmailBodyPart{*html, *text})
 
-	message := ElasticEmail.NewEmailMessageData([]ElasticEmail.EmailRecipient{*recipient}, *content)
+	message := ElasticEmail.NewBulkEmail([]ElasticEmail.BulkEmailRecipient{*recipient}, *content)
 
 	// One key per logical send. Reuse it only to retry this same message.
 	key := newIdempotencyKey()
 
 	result, httpRes, err := client.EmailsAPI.EmailsPost(ctx).
-		EmailMessageData(*message).
+		BulkEmail(*message).
 		IdempotencyKey(key).
 		Execute()
 	if err != nil {
 		fail(err, httpRes)
 	}
+	sent := result.GetData()
 	fmt.Printf("Sent. TransactionID: %s, MessageID: %s, Idempotency-Key: %s\n",
-		result.GetTransactionID(), result.GetMessageID(), key)
+		sent.GetTransactionId(), sent.GetMessageId(), key)
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

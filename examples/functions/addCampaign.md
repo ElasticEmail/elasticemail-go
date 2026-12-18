@@ -17,7 +17,7 @@ Create a project and add the Elastic Email Go library:
 ```bash
 mkdir ee-example && cd ee-example
 go mod init example.com/ee-example
-go get github.com/elasticemail/elasticemail-go/v4@latest
+go get github.com/elasticemail/elasticemail-go/v5@latest
 ```
 
 Create a file named `addCampaign.go` and open it in your editor.
@@ -50,7 +50,7 @@ ctx := context.WithValue(context.Background(), ElasticEmail.ContextAPIKeys,
 Describe the campaign content: the sender (an address on your verified domain), reply-to address, subject and the name of an existing template.
 
 ```go
-template := ElasticEmail.NewCampaignTemplate("myemail@domain.com")
+template := ElasticEmail.NewCampaignContent("myemail@domain.com")
 template.SetReplyTo("myemail@domain.com")
 template.SetSubject("Hello")
 template.SetTemplateName("hello_template")
@@ -59,32 +59,32 @@ template.SetTemplateName("hello_template")
 Choose the recipients: one or more list names (or segment names).
 
 ```go
-recipients := ElasticEmail.NewCampaignRecipient()
+recipients := ElasticEmail.NewCampaignRecipients()
 recipients.SetListNames([]string{"my list name"})
 ```
 
-Create the campaign with a name and the recipients, then add the content and a status. `Draft` saves it without sending.
+Create the campaign with a status, the recipients and the content, then add its name. `Draft` saves it without sending.
 
 ```go
-campaign := ElasticEmail.NewCampaign("hello campaign", *recipients)
-campaign.SetContent([]ElasticEmail.CampaignTemplate{*template})
-campaign.SetStatus(ElasticEmail.CAMPAIGNSTATUS_DRAFT)
+campaign := ElasticEmail.NewCampaignToSave(ElasticEmail.CAMPAIGNSTATUS_DRAFT, *recipients,
+	[]ElasticEmail.CampaignContent{*template})
+campaign.SetName("hello campaign")
 ```
 
-Call `CampaignsAPI.CampaignsPost` and print the created campaign.
+Call `CampaignsAPI.CampaignsPost` and print the created campaign from the response's `data`.
 
 ```go
 result, httpRes, err := client.CampaignsAPI.CampaignsPost(ctx).
-	Campaign(*campaign).
+	CampaignToSave(*campaign).
 	Execute()
 if err != nil {
 	fail(err, httpRes)
 }
-out, _ := json.MarshalIndent(result, "", "  ")
+out, _ := json.MarshalIndent(result.GetData(), "", "  ")
 fmt.Println(string(out))
 ```
 
-`fail` prints the error message Elastic Email returned (or the network error) and exits.
+`fail` prints the HTTP status and the problem `code` and `detail` Elastic Email returned (or the network error) and exits.
 
 ## The whole code to copy and paste
 
@@ -107,7 +107,7 @@ import (
 	"net/http"
 	"os"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -122,32 +122,36 @@ func main() {
 			"apikey": {Key: apiKey},
 		})
 
-	template := ElasticEmail.NewCampaignTemplate("myemail@domain.com")
+	template := ElasticEmail.NewCampaignContent("myemail@domain.com")
 	template.SetReplyTo("myemail@domain.com")
 	template.SetSubject("Hello")
 	template.SetTemplateName("hello_template")
 
-	recipients := ElasticEmail.NewCampaignRecipient()
+	recipients := ElasticEmail.NewCampaignRecipients()
 	recipients.SetListNames([]string{"my list name"})
 
-	campaign := ElasticEmail.NewCampaign("hello campaign", *recipients)
-	campaign.SetContent([]ElasticEmail.CampaignTemplate{*template})
-	campaign.SetStatus(ElasticEmail.CAMPAIGNSTATUS_DRAFT)
+	campaign := ElasticEmail.NewCampaignToSave(ElasticEmail.CAMPAIGNSTATUS_DRAFT, *recipients,
+		[]ElasticEmail.CampaignContent{*template})
+	campaign.SetName("hello campaign")
 
 	result, httpRes, err := client.CampaignsAPI.CampaignsPost(ctx).
-		Campaign(*campaign).
+		CampaignToSave(*campaign).
 		Execute()
 	if err != nil {
 		fail(err, httpRes)
 	}
-	out, _ := json.MarshalIndent(result, "", "  ")
+	out, _ := json.MarshalIndent(result.GetData(), "", "  ")
 	fmt.Println(string(out))
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

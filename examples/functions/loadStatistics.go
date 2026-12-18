@@ -15,7 +15,7 @@ import (
 	"os"
 	"time"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -40,19 +40,24 @@ func main() {
 	if err != nil {
 		fail(err, httpRes)
 	}
+	stats := result.GetData()
 	fmt.Println("Statistics from 2026-11-01 to 2026-11-30")
-	fmt.Println("Recipients:", result.GetRecipients())
-	fmt.Println("Delivered:", result.GetDelivered())
-	fmt.Println("Opened:", result.GetOpened())
-	fmt.Println("Clicked:", result.GetClicked())
-	fmt.Println("Bounced:", result.GetBounced())
-	fmt.Println("Unsubscribed:", result.GetUnsubscribed())
+	fmt.Println("Recipients:", stats.GetRecipients())
+	fmt.Println("Delivered:", stats.GetDelivered())
+	fmt.Println("Opened:", stats.GetOpened())
+	fmt.Println("Clicked:", stats.GetClicked())
+	fmt.Println("Bounced:", stats.GetBounced())
+	fmt.Println("Unsubscribed:", stats.GetUnsubscribed())
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

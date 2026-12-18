@@ -17,7 +17,7 @@ Create a project and add the Elastic Email Go library:
 ```bash
 mkdir ee-example && cd ee-example
 go mod init example.com/ee-example
-go get github.com/elasticemail/elasticemail-go/v4@latest
+go get github.com/elasticemail/elasticemail-go/v5@latest
 ```
 
 Create a file named `uploadContacts.go` and open it in your editor.
@@ -64,13 +64,14 @@ if err != nil {
 defer file.Close()
 ```
 
-Call `ContactsAPI.ContactsImportPost` with the list to add the contacts to, the file encoding and the file.
+Call `ContactsAPI.ContactsImportPost` with the file as the request body, its name in `ContentDisposition`, the list to add the contacts to and the file encoding.
 
 ```go
-httpRes, err := client.ContactsAPI.ContactsImportPost(ctx).
+_, httpRes, err := client.ContactsAPI.ContactsImportPost(ctx).
+	Body(file).
+	ContentDisposition(`attachment; filename="contacts.csv"`).
 	ListName("example list").
 	EncodingName("utf-8").
-	File(file).
 	Execute()
 if err != nil {
 	fail(err, httpRes)
@@ -78,7 +79,7 @@ if err != nil {
 fmt.Println("Contacts uploaded.")
 ```
 
-`fail` prints the error message Elastic Email returned (or the network error) and exits.
+`fail` prints the HTTP status and the problem `code` and `detail` Elastic Email returned (or the network error) and exits.
 
 ## The whole code to copy and paste
 
@@ -100,7 +101,7 @@ import (
 	"net/http"
 	"os"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -121,10 +122,11 @@ func main() {
 	}
 	defer file.Close()
 
-	httpRes, err := client.ContactsAPI.ContactsImportPost(ctx).
+	_, httpRes, err := client.ContactsAPI.ContactsImportPost(ctx).
+		Body(file).
+		ContentDisposition(`attachment; filename="contacts.csv"`).
 		ListName("example list").
 		EncodingName("utf-8").
-		File(file).
 		Execute()
 	if err != nil {
 		fail(err, httpRes)
@@ -133,9 +135,13 @@ func main() {
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

@@ -1,94 +1,23 @@
 # \SubAccountsAPI
 
-All URIs are relative to *https://api.elasticemail.com/v4*
+All URIs are relative to *https://api.elasticemail.com/v5*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**SubaccountsByEmailApikeyGet**](SubAccountsAPI.md#SubaccountsByEmailApikeyGet) | **Get** /subaccounts/{email}/apikey | Get SubAccount ApiKey
-[**SubaccountsByEmailCreditsPatch**](SubAccountsAPI.md#SubaccountsByEmailCreditsPatch) | **Patch** /subaccounts/{email}/credits | Add, Subtract Email Credits
-[**SubaccountsByEmailDelete**](SubAccountsAPI.md#SubaccountsByEmailDelete) | **Delete** /subaccounts/{email} | Delete SubAccount
-[**SubaccountsByEmailGet**](SubAccountsAPI.md#SubaccountsByEmailGet) | **Get** /subaccounts/{email} | Load SubAccount
-[**SubaccountsByEmailSettingsEmailPut**](SubAccountsAPI.md#SubaccountsByEmailSettingsEmailPut) | **Put** /subaccounts/{email}/settings/email | Update SubAccount Email Settings
-[**SubaccountsGet**](SubAccountsAPI.md#SubaccountsGet) | **Get** /subaccounts | Load SubAccounts
-[**SubaccountsPost**](SubAccountsAPI.md#SubaccountsPost) | **Post** /subaccounts | Add SubAccount
+[**SubaccountsByEmailCreditsPatch**](SubAccountsAPI.md#SubaccountsByEmailCreditsPatch) | **Patch** /subaccounts/{email}/credits | Change Subaccount Credits
+[**SubaccountsByEmailDelete**](SubAccountsAPI.md#SubaccountsByEmailDelete) | **Delete** /subaccounts/{email} | Request Subaccount Deletion
+[**SubaccountsByEmailGet**](SubAccountsAPI.md#SubaccountsByEmailGet) | **Get** /subaccounts/{email} | Load Subaccount
+[**SubaccountsByEmailSettingsEmailPatch**](SubAccountsAPI.md#SubaccountsByEmailSettingsEmailPatch) | **Patch** /subaccounts/{email}/settings/email | Update Subaccount Email Settings
+[**SubaccountsGet**](SubAccountsAPI.md#SubaccountsGet) | **Get** /subaccounts | List Subaccounts
+[**SubaccountsPost**](SubAccountsAPI.md#SubaccountsPost) | **Post** /subaccounts | Add Subaccount
 
-
-
-## SubaccountsByEmailApikeyGet
-
-> string SubaccountsByEmailApikeyGet(ctx, email).Execute()
-
-Get SubAccount ApiKey
-
-
-
-### Example
-
-```go
-package main
-
-import (
-	"context"
-	"fmt"
-	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
-)
-
-func main() {
-	email := "mail@example.com" // string | Email address of Sub-Account
-
-	configuration := openapiclient.NewConfiguration()
-	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SubAccountsAPI.SubaccountsByEmailApikeyGet(context.Background(), email).Execute()
-	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsByEmailApikeyGet``: %v\n", err)
-		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-	}
-	// response from `SubaccountsByEmailApikeyGet`: string
-	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsByEmailApikeyGet`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-**ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**email** | **string** | Email address of Sub-Account | 
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiSubaccountsByEmailApikeyGetRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
-
-
-### Return type
-
-**string**
-
-### Authorization
-
-[apikey](../README.md#apikey)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: application/json
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
 
 
 ## SubaccountsByEmailCreditsPatch
 
-> SubaccountsByEmailCreditsPatch(ctx, email).SubaccountEmailCreditsPayload(subaccountEmailCreditsPayload).Execute()
+> Api5Envelope SubaccountsByEmailCreditsPatch(ctx, email).CreditChange(creditChange).IdempotencyKey(idempotencyKey).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Add, Subtract Email Credits
+Change Subaccount Credits
 
 
 
@@ -101,20 +30,24 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	email := "mail@example.com" // string | Email address of Sub-Account
-	subaccountEmailCreditsPayload := *openapiclient.NewSubaccountEmailCreditsPayload(int32(123)) // SubaccountEmailCreditsPayload | Amount of email credits to add or subtract from the current SubAccount email credits pool (positive or negative value)
+	email := "email_example" // string | The subaccount's email address.
+	creditChange := *openapiclient.NewCreditChange(int32(123)) // CreditChange | The credit adjustment and optional note.
+	idempotencyKey := "6f1c2a7e-3b4d-4e8f-9a1b-2c3d4e5f6a7b" // string | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. (optional)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.SubAccountsAPI.SubaccountsByEmailCreditsPatch(context.Background(), email).SubaccountEmailCreditsPayload(subaccountEmailCreditsPayload).Execute()
+	resp, r, err := apiClient.SubAccountsAPI.SubaccountsByEmailCreditsPatch(context.Background(), email).CreditChange(creditChange).IdempotencyKey(idempotencyKey).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsByEmailCreditsPatch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `SubaccountsByEmailCreditsPatch`: Api5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsByEmailCreditsPatch`: %v\n", resp)
 }
 ```
 
@@ -124,7 +57,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**email** | **string** | Email address of Sub-Account | 
+**email** | **string** | The subaccount&#39;s email address. | 
 
 ### Other Parameters
 
@@ -134,11 +67,13 @@ Other parameters are passed through a pointer to a apiSubaccountsByEmailCreditsP
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **subaccountEmailCreditsPayload** | [**SubaccountEmailCreditsPayload**](SubaccountEmailCreditsPayload.md) | Amount of email credits to add or subtract from the current SubAccount email credits pool (positive or negative value) | 
+ **creditChange** | [**CreditChange**](CreditChange.md) | The credit adjustment and optional note. | 
+ **idempotencyKey** | **string** | Makes a retry of this request safe. A repeated request with the same key and the same body gets the stored response of the first one and is not executed again. Generate a new key, e.g. a UUID v4, for each request and reuse it only to retry that request. Keys are scoped to the account and kept for 24 hours after the first request. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
- (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -147,7 +82,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -156,9 +91,9 @@ Name | Type | Description  | Notes
 
 ## SubaccountsByEmailDelete
 
-> SubaccountsByEmailDelete(ctx, email).Execute()
+> Api5Envelope SubaccountsByEmailDelete(ctx, email).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Delete SubAccount
+Request Subaccount Deletion
 
 
 
@@ -171,19 +106,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	email := "mail@example.com" // string | Email address of Sub-Account
+	email := "email_example" // string | The subaccount's email address.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	r, err := apiClient.SubAccountsAPI.SubaccountsByEmailDelete(context.Background(), email).Execute()
+	resp, r, err := apiClient.SubAccountsAPI.SubaccountsByEmailDelete(context.Background(), email).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsByEmailDelete``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
+	// response from `SubaccountsByEmailDelete`: Api5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsByEmailDelete`: %v\n", resp)
 }
 ```
 
@@ -193,7 +131,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**email** | **string** | Email address of Sub-Account | 
+**email** | **string** | The subaccount&#39;s email address. | 
 
 ### Other Parameters
 
@@ -203,10 +141,11 @@ Other parameters are passed through a pointer to a apiSubaccountsByEmailDeleteRe
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
- (empty response body)
+[**Api5Envelope**](Api5Envelope.md)
 
 ### Authorization
 
@@ -215,7 +154,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -224,9 +163,9 @@ Name | Type | Description  | Notes
 
 ## SubaccountsByEmailGet
 
-> SubAccountInfo SubaccountsByEmailGet(ctx, email).Execute()
+> SubaccountDetailsApi5Envelope SubaccountsByEmailGet(ctx, email).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load SubAccount
+Load Subaccount
 
 
 
@@ -239,20 +178,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	email := "mail@example.com" // string | Email address of Sub-Account
+	email := "email_example" // string | The subaccount's email address.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SubAccountsAPI.SubaccountsByEmailGet(context.Background(), email).Execute()
+	resp, r, err := apiClient.SubAccountsAPI.SubaccountsByEmailGet(context.Background(), email).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsByEmailGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SubaccountsByEmailGet`: SubAccountInfo
+	// response from `SubaccountsByEmailGet`: SubaccountDetailsApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsByEmailGet`: %v\n", resp)
 }
 ```
@@ -263,7 +203,7 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**email** | **string** | Email address of Sub-Account | 
+**email** | **string** | The subaccount&#39;s email address. | 
 
 ### Other Parameters
 
@@ -273,10 +213,11 @@ Other parameters are passed through a pointer to a apiSubaccountsByEmailGetReque
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**SubAccountInfo**](SubAccountInfo.md)
+[**SubaccountDetailsApi5Envelope**](SubaccountDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -285,18 +226,18 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
 [[Back to README]](../README.md)
 
 
-## SubaccountsByEmailSettingsEmailPut
+## SubaccountsByEmailSettingsEmailPatch
 
-> SubaccountEmailSettings SubaccountsByEmailSettingsEmailPut(ctx, email).SubaccountEmailSettings(subaccountEmailSettings).Execute()
+> SubaccountDetailsApi5Envelope SubaccountsByEmailSettingsEmailPatch(ctx, email).EmailSettingsChanges(emailSettingsChanges).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Update SubAccount Email Settings
+Update Subaccount Email Settings
 
 
 
@@ -309,22 +250,23 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	email := "email_example" // string | 
-	subaccountEmailSettings := *openapiclient.NewSubaccountEmailSettings() // SubaccountEmailSettings | Updated Email Settings
+	email := "email_example" // string | The subaccount's email address.
+	emailSettingsChanges := *openapiclient.NewEmailSettingsChanges() // EmailSettingsChanges | The settings to change.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SubAccountsAPI.SubaccountsByEmailSettingsEmailPut(context.Background(), email).SubaccountEmailSettings(subaccountEmailSettings).Execute()
+	resp, r, err := apiClient.SubAccountsAPI.SubaccountsByEmailSettingsEmailPatch(context.Background(), email).EmailSettingsChanges(emailSettingsChanges).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsByEmailSettingsEmailPut``: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsByEmailSettingsEmailPatch``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SubaccountsByEmailSettingsEmailPut`: SubaccountEmailSettings
-	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsByEmailSettingsEmailPut`: %v\n", resp)
+	// response from `SubaccountsByEmailSettingsEmailPatch`: SubaccountDetailsApi5Envelope
+	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsByEmailSettingsEmailPatch`: %v\n", resp)
 }
 ```
 
@@ -334,21 +276,22 @@ func main() {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 **ctx** | **context.Context** | context for authentication, logging, cancellation, deadlines, tracing, etc.
-**email** | **string** |  | 
+**email** | **string** | The subaccount&#39;s email address. | 
 
 ### Other Parameters
 
-Other parameters are passed through a pointer to a apiSubaccountsByEmailSettingsEmailPutRequest struct via the builder pattern
+Other parameters are passed through a pointer to a apiSubaccountsByEmailSettingsEmailPatchRequest struct via the builder pattern
 
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
 
- **subaccountEmailSettings** | [**SubaccountEmailSettings**](SubaccountEmailSettings.md) | Updated Email Settings | 
+ **emailSettingsChanges** | [**EmailSettingsChanges**](EmailSettingsChanges.md) | The settings to change. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**SubaccountEmailSettings**](SubaccountEmailSettings.md)
+[**SubaccountDetailsApi5Envelope**](SubaccountDetailsApi5Envelope.md)
 
 ### Authorization
 
@@ -357,7 +300,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -366,9 +309,9 @@ Name | Type | Description  | Notes
 
 ## SubaccountsGet
 
-> []SubAccountInfo SubaccountsGet(ctx).Limit(limit).Offset(offset).Execute()
+> SubaccountDetailsListApi5Envelope SubaccountsGet(ctx).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Load SubAccounts
+List Subaccounts
 
 
 
@@ -381,21 +324,22 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	limit := int32(100) // int32 | Maximum number of returned items. (optional)
-	offset := int32(20) // int32 | How many items should be returned ahead. (optional)
+	limit := int32(56) // int32 | The maximum number of subaccounts to return. (optional) (default to 50)
+	offset := int32(56) // int32 | The number of subaccounts to skip. (optional) (default to 0)
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SubAccountsAPI.SubaccountsGet(context.Background()).Limit(limit).Offset(offset).Execute()
+	resp, r, err := apiClient.SubAccountsAPI.SubaccountsGet(context.Background()).Limit(limit).Offset(offset).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsGet``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SubaccountsGet`: []SubAccountInfo
+	// response from `SubaccountsGet`: SubaccountDetailsListApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsGet`: %v\n", resp)
 }
 ```
@@ -411,12 +355,13 @@ Other parameters are passed through a pointer to a apiSubaccountsGetRequest stru
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **limit** | **int32** | Maximum number of returned items. | 
- **offset** | **int32** | How many items should be returned ahead. | 
+ **limit** | **int32** | The maximum number of subaccounts to return. | [default to 50]
+ **offset** | **int32** | The number of subaccounts to skip. | [default to 0]
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**[]SubAccountInfo**](SubAccountInfo.md)
+[**SubaccountDetailsListApi5Envelope**](SubaccountDetailsListApi5Envelope.md)
 
 ### Authorization
 
@@ -425,7 +370,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)
@@ -434,9 +379,9 @@ Name | Type | Description  | Notes
 
 ## SubaccountsPost
 
-> SubAccountInfo SubaccountsPost(ctx).SubaccountPayload(subaccountPayload).Execute()
+> SubaccountCreatedApi5Envelope SubaccountsPost(ctx).SubaccountToAdd(subaccountToAdd).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 
-Add SubAccount
+Add Subaccount
 
 
 
@@ -449,20 +394,21 @@ import (
 	"context"
 	"fmt"
 	"os"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
-	subaccountPayload := *openapiclient.NewSubaccountPayload("mail@example.com", "********") // SubaccountPayload | 
+	subaccountToAdd := *openapiclient.NewSubaccountToAdd("Email_example", "Password_example") // SubaccountToAdd | The subaccount to create.
+	xElasticEmailImpersonateAs := "xElasticEmailImpersonateAs_example" // string | Email of a sub-account of the API key's account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key's own account. (optional)
 
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
-	resp, r, err := apiClient.SubAccountsAPI.SubaccountsPost(context.Background()).SubaccountPayload(subaccountPayload).Execute()
+	resp, r, err := apiClient.SubAccountsAPI.SubaccountsPost(context.Background()).SubaccountToAdd(subaccountToAdd).XElasticEmailImpersonateAs(xElasticEmailImpersonateAs).Execute()
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SubAccountsAPI.SubaccountsPost``: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
-	// response from `SubaccountsPost`: SubAccountInfo
+	// response from `SubaccountsPost`: SubaccountCreatedApi5Envelope
 	fmt.Fprintf(os.Stdout, "Response from `SubAccountsAPI.SubaccountsPost`: %v\n", resp)
 }
 ```
@@ -478,11 +424,12 @@ Other parameters are passed through a pointer to a apiSubaccountsPostRequest str
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **subaccountPayload** | [**SubaccountPayload**](SubaccountPayload.md) |  | 
+ **subaccountToAdd** | [**SubaccountToAdd**](SubaccountToAdd.md) | The subaccount to create. | 
+ **xElasticEmailImpersonateAs** | **string** | Email of a sub-account of the API key&#39;s account. The call then acts on that sub-account, as if made with its own key: for example, an email is sent from the sub-account. Leave it out to act on the key&#39;s own account. | 
 
 ### Return type
 
-[**SubAccountInfo**](SubAccountInfo.md)
+[**SubaccountCreatedApi5Envelope**](SubaccountCreatedApi5Envelope.md)
 
 ### Authorization
 
@@ -491,7 +438,7 @@ Name | Type | Description  | Notes
 ### HTTP request headers
 
 - **Content-Type**: application/json
-- **Accept**: application/json
+- **Accept**: application/json, application/problem+json
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
 [[Back to Model list]](../README.md#documentation-for-models)

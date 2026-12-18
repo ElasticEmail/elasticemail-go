@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_FilesAPIService(t *testing.T) {
@@ -28,9 +28,10 @@ func Test_ElasticEmail_FilesAPIService(t *testing.T) {
 
 		var name string
 
-		httpRes, err := apiClient.FilesAPI.FilesByNameDelete(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.FilesAPI.FilesByNameDelete(context.Background(), name).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})

@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_SecurityAPIService(t *testing.T) {
@@ -28,9 +28,10 @@ func Test_ElasticEmail_SecurityAPIService(t *testing.T) {
 
 		var name string
 
-		httpRes, err := apiClient.SecurityAPI.SecurityApikeysByNameDelete(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.SecurityAPI.SecurityApikeysByNameDelete(context.Background(), name).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -49,13 +50,13 @@ func Test_ElasticEmail_SecurityAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SecurityAPIService SecurityApikeysByNamePut", func(t *testing.T) {
+	t.Run("Test SecurityAPIService SecurityApikeysByNamePatch", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var name string
 
-		resp, httpRes, err := apiClient.SecurityAPI.SecurityApikeysByNamePut(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.SecurityAPI.SecurityApikeysByNamePatch(context.Background(), name).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -93,9 +94,10 @@ func Test_ElasticEmail_SecurityAPIService(t *testing.T) {
 
 		var name string
 
-		httpRes, err := apiClient.SecurityAPI.SecuritySmtpByNameDelete(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.SecurityAPI.SecuritySmtpByNameDelete(context.Background(), name).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
@@ -114,13 +116,13 @@ func Test_ElasticEmail_SecurityAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test SecurityAPIService SecuritySmtpByNamePut", func(t *testing.T) {
+	t.Run("Test SecurityAPIService SecuritySmtpByNamePatch", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
 		var name string
 
-		resp, httpRes, err := apiClient.SecurityAPI.SecuritySmtpByNamePut(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.SecurityAPI.SecuritySmtpByNamePatch(context.Background(), name).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

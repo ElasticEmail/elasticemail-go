@@ -3,7 +3,7 @@ Elastic Email REST API
 
 This API is based on the REST API architecture, allowing the user to easily manage their data with this resource-based approach.    Every API call is established on which specific request type (GET, POST, PUT, DELETE) will be used.    The API has a limit of 20 concurrent connections and a hard timeout of 600 seconds per request.    To start using this API, you will need your Access Token (available <a target='_blank' href='https://app.elasticemail.com/marketing/settings/new/manage-api'>here</a>). Remember to keep it safe. Required access levels are listed in the given request’s description.    Downloadable library clients can be found in our Github repository <a target='_blank' href='https://github.com/ElasticEmail?tab=repositories&q=%22rest+api%22+in%3Areadme'>here</a>
 
-API version: 4.0.0
+API version: 5.0.0
 Contact: support@elasticemail.com
 */
 
@@ -42,17 +42,13 @@ var (
 	queryDescape    = strings.NewReplacer( "%5B", "[", "%5D", "]" )
 )
 
-// APIClient manages communication with the Elastic Email REST API API v4.0.0
+// APIClient manages communication with the Elastic Email REST API API v5.0.0
 // In most cases there should be only one, shared, APIClient.
 type APIClient struct {
 	cfg    *Configuration
 	common service // Reuse a single struct instead of allocating one for each service on the heap.
 
 	// API Services
-
-	AccountAPI *AccountAPIService
-
-	AccountsAPI *AccountsAPIService
 
 	CampaignsAPI *CampaignsAPIService
 
@@ -66,7 +62,7 @@ type APIClient struct {
 
 	FilesAPI *FilesAPIService
 
-	InboundRouteAPI *InboundRouteAPIService
+	InboundRoutesAPI *InboundRoutesAPIService
 
 	ListsAPI *ListsAPIService
 
@@ -84,7 +80,7 @@ type APIClient struct {
 
 	VerificationsAPI *VerificationsAPIService
 
-	WebhookAPI *WebhookAPIService
+	WebhooksAPI *WebhooksAPIService
 }
 
 type service struct {
@@ -103,15 +99,13 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.common.client = c
 
 	// API Services
-	c.AccountAPI = (*AccountAPIService)(&c.common)
-	c.AccountsAPI = (*AccountsAPIService)(&c.common)
 	c.CampaignsAPI = (*CampaignsAPIService)(&c.common)
 	c.ContactsAPI = (*ContactsAPIService)(&c.common)
 	c.DomainsAPI = (*DomainsAPIService)(&c.common)
 	c.EmailsAPI = (*EmailsAPIService)(&c.common)
 	c.EventsAPI = (*EventsAPIService)(&c.common)
 	c.FilesAPI = (*FilesAPIService)(&c.common)
-	c.InboundRouteAPI = (*InboundRouteAPIService)(&c.common)
+	c.InboundRoutesAPI = (*InboundRoutesAPIService)(&c.common)
 	c.ListsAPI = (*ListsAPIService)(&c.common)
 	c.SecurityAPI = (*SecurityAPIService)(&c.common)
 	c.SegmentsAPI = (*SegmentsAPIService)(&c.common)
@@ -120,7 +114,7 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.SuppressionsAPI = (*SuppressionsAPIService)(&c.common)
 	c.TemplatesAPI = (*TemplatesAPIService)(&c.common)
 	c.VerificationsAPI = (*VerificationsAPIService)(&c.common)
-	c.WebhookAPI = (*WebhookAPIService)(&c.common)
+	c.WebhooksAPI = (*WebhooksAPIService)(&c.common)
 
 	return c
 }

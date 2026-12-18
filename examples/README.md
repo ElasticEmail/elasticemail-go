@@ -37,7 +37,7 @@ Run them from `examples/functions`: `uploadContacts.go` reads `files/contacts.cs
 ```bash
 mkdir ee-example && cd ee-example
 go mod init example.com/ee-example
-go get github.com/elasticemail/elasticemail-go/v4@latest
+go get github.com/elasticemail/elasticemail-go/v5@latest
 ```
 
 Copy an example file into the folder and run it:

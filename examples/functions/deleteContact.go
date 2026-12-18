@@ -15,7 +15,7 @@ import (
 	"net/http"
 	"os"
 
-	ElasticEmail "github.com/elasticemail/elasticemail-go/v4"
+	ElasticEmail "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func main() {
@@ -30,7 +30,7 @@ func main() {
 			"apikey": {Key: apiKey},
 		})
 
-	httpRes, err := client.ContactsAPI.ContactsByEmailDelete(ctx, "johnsmith@domain.com").Execute()
+	_, httpRes, err := client.ContactsAPI.ContactsByEmailDelete(ctx, "johnsmith@domain.com").Execute()
 	if err != nil {
 		fail(err, httpRes)
 	}
@@ -38,9 +38,13 @@ func main() {
 }
 
 // fail prints the error returned by Elastic Email (or the network error) and exits.
+// API errors are problem+json: the HTTP status, a stable code and a detail.
 func fail(err error, httpRes *http.Response) {
 	var apiErr *ElasticEmail.GenericOpenAPIError
 	if errors.As(err, &apiErr) && httpRes != nil {
+		if problem, ok := apiErr.Model().(ElasticEmail.Api5Problem); ok {
+			log.Fatalf("Elastic Email API error %d %s: %s", httpRes.StatusCode, problem.GetCode(), problem.GetDetail())
+		}
 		log.Fatalf("Elastic Email API error %d: %s", httpRes.StatusCode, apiErr.Body())
 	}
 	log.Fatal(err)

@@ -3,7 +3,7 @@ Elastic Email REST API
 
 This API is based on the REST API architecture, allowing the user to easily manage their data with this resource-based approach.    Every API call is established on which specific request type (GET, POST, PUT, DELETE) will be used.    The API has a limit of 20 concurrent connections and a hard timeout of 600 seconds per request.    To start using this API, you will need your Access Token (available <a target='_blank' href='https://app.elasticemail.com/marketing/settings/new/manage-api'>here</a>). Remember to keep it safe. Required access levels are listed in the given request’s description.    Downloadable library clients can be found in our Github repository <a target='_blank' href='https://github.com/ElasticEmail?tab=repositories&q=%22rest+api%22+in%3Areadme'>here</a>
 
-API version: 4.0.0
+API version: 5.0.0
 Contact: support@elasticemail.com
 */
 
@@ -14,43 +14,51 @@ package ElasticEmail
 import (
 	"encoding/json"
 	"time"
+	"bytes"
+	"fmt"
 )
 
 // checks if the ContactActivity type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &ContactActivity{}
 
-// ContactActivity struct for ContactActivity
+// ContactActivity The email a contact got, and what the contact did with it.
 type ContactActivity struct {
-	// Total emails sent.
-	TotalSent *int32 `json:"TotalSent,omitempty"`
-	// Total emails opened.
-	TotalOpened *int32 `json:"TotalOpened,omitempty"`
-	// Total emails clicked
-	TotalClicked *int32 `json:"TotalClicked,omitempty"`
-	// Total emails failed.
-	TotalFailed *int32 `json:"TotalFailed,omitempty"`
-	// Last date when an email was sent to this contact
+	// How many emails were sent to the contact.
+	TotalSent int32 `json:"TotalSent"`
+	// How many emails to the contact failed.
+	TotalFailed int32 `json:"TotalFailed"`
+	// How many times the contact opened an email.
+	TotalOpened int32 `json:"TotalOpened"`
+	// How many times the contact clicked a link in an email.
+	TotalClicked int32 `json:"TotalClicked"`
+	// When an email was last sent to the contact.
 	LastSent NullableTime `json:"LastSent,omitempty"`
-	// Date this contact last opened an email
+	// When the contact last opened an email.
 	LastOpened NullableTime `json:"LastOpened,omitempty"`
-	// Date this contact last clicked an email
+	// When the contact last clicked a link in an email.
 	LastClicked NullableTime `json:"LastClicked,omitempty"`
-	// Last date when an email sent to this contact bounced
+	// When an email to the contact last failed.
 	LastFailed NullableTime `json:"LastFailed,omitempty"`
-	// IP from which this contact opened or clicked their email last time
+	// The IP address of the contact's last open or click.
 	LastIP *string `json:"LastIP,omitempty"`
-	// Last RFC Error code if any occurred
+	// The error code of the last failed email, when recorded.
 	ErrorCode NullableInt32 `json:"ErrorCode,omitempty"`
-	// Last RFC error message if any occurred
+	// A readable description of the last failure, when recorded.
 	FriendlyErrorMessage *string `json:"FriendlyErrorMessage,omitempty"`
 }
+
+type _ContactActivity ContactActivity
 
 // NewContactActivity instantiates a new ContactActivity object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewContactActivity() *ContactActivity {
+func NewContactActivity(totalSent int32, totalFailed int32, totalOpened int32, totalClicked int32) *ContactActivity {
 	this := ContactActivity{}
+	this.TotalSent = totalSent
+	this.TotalFailed = totalFailed
+	this.TotalOpened = totalOpened
+	this.TotalClicked = totalClicked
 	return &this
 }
 
@@ -62,132 +70,100 @@ func NewContactActivityWithDefaults() *ContactActivity {
 	return &this
 }
 
-// GetTotalSent returns the TotalSent field value if set, zero value otherwise.
+// GetTotalSent returns the TotalSent field value
 func (o *ContactActivity) GetTotalSent() int32 {
-	if o == nil || IsNil(o.TotalSent) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.TotalSent
+
+	return o.TotalSent
 }
 
-// GetTotalSentOk returns a tuple with the TotalSent field value if set, nil otherwise
+// GetTotalSentOk returns a tuple with the TotalSent field value
 // and a boolean to check if the value has been set.
 func (o *ContactActivity) GetTotalSentOk() (*int32, bool) {
-	if o == nil || IsNil(o.TotalSent) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TotalSent, true
+	return &o.TotalSent, true
 }
 
-// HasTotalSent returns a boolean if a field has been set.
-func (o *ContactActivity) HasTotalSent() bool {
-	if o != nil && !IsNil(o.TotalSent) {
-		return true
-	}
-
-	return false
-}
-
-// SetTotalSent gets a reference to the given int32 and assigns it to the TotalSent field.
+// SetTotalSent sets field value
 func (o *ContactActivity) SetTotalSent(v int32) {
-	o.TotalSent = &v
+	o.TotalSent = v
 }
 
-// GetTotalOpened returns the TotalOpened field value if set, zero value otherwise.
-func (o *ContactActivity) GetTotalOpened() int32 {
-	if o == nil || IsNil(o.TotalOpened) {
-		var ret int32
-		return ret
-	}
-	return *o.TotalOpened
-}
-
-// GetTotalOpenedOk returns a tuple with the TotalOpened field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ContactActivity) GetTotalOpenedOk() (*int32, bool) {
-	if o == nil || IsNil(o.TotalOpened) {
-		return nil, false
-	}
-	return o.TotalOpened, true
-}
-
-// HasTotalOpened returns a boolean if a field has been set.
-func (o *ContactActivity) HasTotalOpened() bool {
-	if o != nil && !IsNil(o.TotalOpened) {
-		return true
-	}
-
-	return false
-}
-
-// SetTotalOpened gets a reference to the given int32 and assigns it to the TotalOpened field.
-func (o *ContactActivity) SetTotalOpened(v int32) {
-	o.TotalOpened = &v
-}
-
-// GetTotalClicked returns the TotalClicked field value if set, zero value otherwise.
-func (o *ContactActivity) GetTotalClicked() int32 {
-	if o == nil || IsNil(o.TotalClicked) {
-		var ret int32
-		return ret
-	}
-	return *o.TotalClicked
-}
-
-// GetTotalClickedOk returns a tuple with the TotalClicked field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *ContactActivity) GetTotalClickedOk() (*int32, bool) {
-	if o == nil || IsNil(o.TotalClicked) {
-		return nil, false
-	}
-	return o.TotalClicked, true
-}
-
-// HasTotalClicked returns a boolean if a field has been set.
-func (o *ContactActivity) HasTotalClicked() bool {
-	if o != nil && !IsNil(o.TotalClicked) {
-		return true
-	}
-
-	return false
-}
-
-// SetTotalClicked gets a reference to the given int32 and assigns it to the TotalClicked field.
-func (o *ContactActivity) SetTotalClicked(v int32) {
-	o.TotalClicked = &v
-}
-
-// GetTotalFailed returns the TotalFailed field value if set, zero value otherwise.
+// GetTotalFailed returns the TotalFailed field value
 func (o *ContactActivity) GetTotalFailed() int32 {
-	if o == nil || IsNil(o.TotalFailed) {
+	if o == nil {
 		var ret int32
 		return ret
 	}
-	return *o.TotalFailed
+
+	return o.TotalFailed
 }
 
-// GetTotalFailedOk returns a tuple with the TotalFailed field value if set, nil otherwise
+// GetTotalFailedOk returns a tuple with the TotalFailed field value
 // and a boolean to check if the value has been set.
 func (o *ContactActivity) GetTotalFailedOk() (*int32, bool) {
-	if o == nil || IsNil(o.TotalFailed) {
+	if o == nil {
 		return nil, false
 	}
-	return o.TotalFailed, true
+	return &o.TotalFailed, true
 }
 
-// HasTotalFailed returns a boolean if a field has been set.
-func (o *ContactActivity) HasTotalFailed() bool {
-	if o != nil && !IsNil(o.TotalFailed) {
-		return true
+// SetTotalFailed sets field value
+func (o *ContactActivity) SetTotalFailed(v int32) {
+	o.TotalFailed = v
+}
+
+// GetTotalOpened returns the TotalOpened field value
+func (o *ContactActivity) GetTotalOpened() int32 {
+	if o == nil {
+		var ret int32
+		return ret
 	}
 
-	return false
+	return o.TotalOpened
 }
 
-// SetTotalFailed gets a reference to the given int32 and assigns it to the TotalFailed field.
-func (o *ContactActivity) SetTotalFailed(v int32) {
-	o.TotalFailed = &v
+// GetTotalOpenedOk returns a tuple with the TotalOpened field value
+// and a boolean to check if the value has been set.
+func (o *ContactActivity) GetTotalOpenedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TotalOpened, true
+}
+
+// SetTotalOpened sets field value
+func (o *ContactActivity) SetTotalOpened(v int32) {
+	o.TotalOpened = v
+}
+
+// GetTotalClicked returns the TotalClicked field value
+func (o *ContactActivity) GetTotalClicked() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.TotalClicked
+}
+
+// GetTotalClickedOk returns a tuple with the TotalClicked field value
+// and a boolean to check if the value has been set.
+func (o *ContactActivity) GetTotalClickedOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.TotalClicked, true
+}
+
+// SetTotalClicked sets field value
+func (o *ContactActivity) SetTotalClicked(v int32) {
+	o.TotalClicked = v
 }
 
 // GetLastSent returns the LastSent field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -474,18 +450,10 @@ func (o ContactActivity) MarshalJSON() ([]byte, error) {
 
 func (o ContactActivity) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.TotalSent) {
-		toSerialize["TotalSent"] = o.TotalSent
-	}
-	if !IsNil(o.TotalOpened) {
-		toSerialize["TotalOpened"] = o.TotalOpened
-	}
-	if !IsNil(o.TotalClicked) {
-		toSerialize["TotalClicked"] = o.TotalClicked
-	}
-	if !IsNil(o.TotalFailed) {
-		toSerialize["TotalFailed"] = o.TotalFailed
-	}
+	toSerialize["TotalSent"] = o.TotalSent
+	toSerialize["TotalFailed"] = o.TotalFailed
+	toSerialize["TotalOpened"] = o.TotalOpened
+	toSerialize["TotalClicked"] = o.TotalClicked
 	if o.LastSent.IsSet() {
 		toSerialize["LastSent"] = o.LastSent.Get()
 	}
@@ -508,6 +476,46 @@ func (o ContactActivity) ToMap() (map[string]interface{}, error) {
 		toSerialize["FriendlyErrorMessage"] = o.FriendlyErrorMessage
 	}
 	return toSerialize, nil
+}
+
+func (o *ContactActivity) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{
+		"TotalSent",
+		"TotalFailed",
+		"TotalOpened",
+		"TotalClicked",
+	}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err;
+	}
+
+	for _, requiredProperty := range(requiredProperties) {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varContactActivity := _ContactActivity{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varContactActivity)
+
+	if err != nil {
+		return err
+	}
+
+	*o = ContactActivity(varContactActivity)
+
+	return err
 }
 
 type NullableContactActivity struct {

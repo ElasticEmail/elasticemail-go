@@ -16,9 +16,3 @@ VERSION
 git_push.sh
 .travis.yml
 appveyor.yml
-# 7.27.0 names the ApiKey and SmtpCredentials constructors NewApiKey/NewSmtpCredentials, which clash
-# with the NewApiKey/NewSmtpCredentials model types (does not compile). 4.4.0 renamed them NewStd*.
-model_api_key.go
-model_smtp_credentials.go
-docs/ApiKey.md
-docs/SmtpCredentials.md

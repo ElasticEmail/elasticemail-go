@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_CampaignsAPIService(t *testing.T) {
@@ -22,39 +22,13 @@ func Test_ElasticEmail_CampaignsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
-	t.Run("Test CampaignsAPIService CampaignsAutomationByNameTriggerPost", func(t *testing.T) {
+	t.Run("Test CampaignsAPIService CampaignsAutomationByAutomationnameTriggerPost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var name string
+		var automationName string
 
-		httpRes, err := apiClient.CampaignsAPI.CampaignsAutomationByNameTriggerPost(context.Background(), name).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test CampaignsAPIService CampaignsByNameDelete", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var name string
-
-		httpRes, err := apiClient.CampaignsAPI.CampaignsByNameDelete(context.Background(), name).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test CampaignsAPIService CampaignsByNameGet", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var name string
-
-		resp, httpRes, err := apiClient.CampaignsAPI.CampaignsByNameGet(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.CampaignsAPI.CampaignsAutomationByAutomationnameTriggerPost(context.Background(), automationName).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -62,26 +36,55 @@ func Test_ElasticEmail_CampaignsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test CampaignsAPIService CampaignsByNamePausePut", func(t *testing.T) {
+	t.Run("Test CampaignsAPIService CampaignsByCampaignnameDelete", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var name string
+		var campaignName string
 
-		httpRes, err := apiClient.CampaignsAPI.CampaignsByNamePausePut(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.CampaignsAPI.CampaignsByCampaignnameDelete(context.Background(), campaignName).Execute()
 
 		require.Nil(t, err)
+		require.NotNil(t, resp)
 		assert.Equal(t, 200, httpRes.StatusCode)
 
 	})
 
-	t.Run("Test CampaignsAPIService CampaignsByNamePut", func(t *testing.T) {
+	t.Run("Test CampaignsAPIService CampaignsByCampaignnameGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var name string
+		var campaignName string
 
-		resp, httpRes, err := apiClient.CampaignsAPI.CampaignsByNamePut(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.CampaignsAPI.CampaignsByCampaignnameGet(context.Background(), campaignName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CampaignsAPIService CampaignsByCampaignnamePausePut", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var campaignName string
+
+		resp, httpRes, err := apiClient.CampaignsAPI.CampaignsByCampaignnamePausePut(context.Background(), campaignName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test CampaignsAPIService CampaignsByCampaignnamePut", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var campaignName string
+
+		resp, httpRes, err := apiClient.CampaignsAPI.CampaignsByCampaignnamePut(context.Background(), campaignName).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

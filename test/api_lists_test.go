@@ -14,7 +14,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"testing"
-	openapiclient "github.com/elasticemail/elasticemail-go/v4"
+	openapiclient "github.com/elasticemail/elasticemail-go/v5"
 )
 
 func Test_ElasticEmail_ListsAPIService(t *testing.T) {
@@ -22,27 +22,41 @@ func Test_ElasticEmail_ListsAPIService(t *testing.T) {
 	configuration := openapiclient.NewConfiguration()
 	apiClient := openapiclient.NewAPIClient(configuration)
 
+	t.Run("Test ListsAPIService ListsByListnameContactsAllPost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listName string
+
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsAllPost(context.Background(), listName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ListsAPIService ListsByListnameContactsByRulePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listName string
+
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsByRulePost(context.Background(), listName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
 	t.Run("Test ListsAPIService ListsByListnameContactsGet", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var listname string
+		var listName string
 
-		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsGet(context.Background(), listname).Execute()
-
-		require.Nil(t, err)
-		require.NotNil(t, resp)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ListsAPIService ListsByNameContactsPost", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var name string
-
-		resp, httpRes, err := apiClient.ListsAPI.ListsByNameContactsPost(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsGet(context.Background(), listName).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -50,39 +64,13 @@ func Test_ElasticEmail_ListsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ListsAPIService ListsByNameContactsRemovePost", func(t *testing.T) {
+	t.Run("Test ListsAPIService ListsByListnameContactsPost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var name string
+		var listName string
 
-		httpRes, err := apiClient.ListsAPI.ListsByNameContactsRemovePost(context.Background(), name).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ListsAPIService ListsByNameDelete", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var name string
-
-		httpRes, err := apiClient.ListsAPI.ListsByNameDelete(context.Background(), name).Execute()
-
-		require.Nil(t, err)
-		assert.Equal(t, 200, httpRes.StatusCode)
-
-	})
-
-	t.Run("Test ListsAPIService ListsByNameGet", func(t *testing.T) {
-
-		t.Skip("skip test")  // remove to run test
-
-		var name string
-
-		resp, httpRes, err := apiClient.ListsAPI.ListsByNameGet(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsPost(context.Background(), listName).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)
@@ -90,13 +78,83 @@ func Test_ElasticEmail_ListsAPIService(t *testing.T) {
 
 	})
 
-	t.Run("Test ListsAPIService ListsByNamePut", func(t *testing.T) {
+	t.Run("Test ListsAPIService ListsByListnameContactsRemoveAllPost", func(t *testing.T) {
 
 		t.Skip("skip test")  // remove to run test
 
-		var name string
+		var listName string
 
-		resp, httpRes, err := apiClient.ListsAPI.ListsByNamePut(context.Background(), name).Execute()
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsRemoveAllPost(context.Background(), listName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ListsAPIService ListsByListnameContactsRemoveByRulePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listName string
+
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsRemoveByRulePost(context.Background(), listName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ListsAPIService ListsByListnameContactsRemovePost", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listName string
+
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameContactsRemovePost(context.Background(), listName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ListsAPIService ListsByListnameDelete", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listName string
+
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameDelete(context.Background(), listName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ListsAPIService ListsByListnameGet", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listName string
+
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnameGet(context.Background(), listName).Execute()
+
+		require.Nil(t, err)
+		require.NotNil(t, resp)
+		assert.Equal(t, 200, httpRes.StatusCode)
+
+	})
+
+	t.Run("Test ListsAPIService ListsByListnamePatch", func(t *testing.T) {
+
+		t.Skip("skip test")  // remove to run test
+
+		var listName string
+
+		resp, httpRes, err := apiClient.ListsAPI.ListsByListnamePatch(context.Background(), listName).Execute()
 
 		require.Nil(t, err)
 		require.NotNil(t, resp)

@@ -4,23 +4,23 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**TotalSent** | Pointer to **int32** | Total emails sent. | [optional] 
-**TotalOpened** | Pointer to **int32** | Total emails opened. | [optional] 
-**TotalClicked** | Pointer to **int32** | Total emails clicked | [optional] 
-**TotalFailed** | Pointer to **int32** | Total emails failed. | [optional] 
-**LastSent** | Pointer to **NullableTime** | Last date when an email was sent to this contact | [optional] 
-**LastOpened** | Pointer to **NullableTime** | Date this contact last opened an email | [optional] 
-**LastClicked** | Pointer to **NullableTime** | Date this contact last clicked an email | [optional] 
-**LastFailed** | Pointer to **NullableTime** | Last date when an email sent to this contact bounced | [optional] 
-**LastIP** | Pointer to **string** | IP from which this contact opened or clicked their email last time | [optional] 
-**ErrorCode** | Pointer to **NullableInt32** | Last RFC Error code if any occurred | [optional] 
-**FriendlyErrorMessage** | Pointer to **string** | Last RFC error message if any occurred | [optional] 
+**TotalSent** | **int32** | How many emails were sent to the contact. | 
+**TotalFailed** | **int32** | How many emails to the contact failed. | 
+**TotalOpened** | **int32** | How many times the contact opened an email. | 
+**TotalClicked** | **int32** | How many times the contact clicked a link in an email. | 
+**LastSent** | Pointer to **NullableTime** | When an email was last sent to the contact. | [optional] 
+**LastOpened** | Pointer to **NullableTime** | When the contact last opened an email. | [optional] 
+**LastClicked** | Pointer to **NullableTime** | When the contact last clicked a link in an email. | [optional] 
+**LastFailed** | Pointer to **NullableTime** | When an email to the contact last failed. | [optional] 
+**LastIP** | Pointer to **string** | The IP address of the contact&#39;s last open or click. | [optional] 
+**ErrorCode** | Pointer to **NullableInt32** | The error code of the last failed email, when recorded. | [optional] 
+**FriendlyErrorMessage** | Pointer to **string** | A readable description of the last failure, when recorded. | [optional] 
 
 ## Methods
 
 ### NewContactActivity
 
-`func NewContactActivity() *ContactActivity`
+`func NewContactActivity(totalSent int32, totalFailed int32, totalOpened int32, totalClicked int32, ) *ContactActivity`
 
 NewContactActivity instantiates a new ContactActivity object
 This constructor will assign default values to properties that have it defined,
@@ -54,61 +54,6 @@ and a boolean to check if the value has been set.
 
 SetTotalSent sets TotalSent field to given value.
 
-### HasTotalSent
-
-`func (o *ContactActivity) HasTotalSent() bool`
-
-HasTotalSent returns a boolean if a field has been set.
-
-### GetTotalOpened
-
-`func (o *ContactActivity) GetTotalOpened() int32`
-
-GetTotalOpened returns the TotalOpened field if non-nil, zero value otherwise.
-
-### GetTotalOpenedOk
-
-`func (o *ContactActivity) GetTotalOpenedOk() (*int32, bool)`
-
-GetTotalOpenedOk returns a tuple with the TotalOpened field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTotalOpened
-
-`func (o *ContactActivity) SetTotalOpened(v int32)`
-
-SetTotalOpened sets TotalOpened field to given value.
-
-### HasTotalOpened
-
-`func (o *ContactActivity) HasTotalOpened() bool`
-
-HasTotalOpened returns a boolean if a field has been set.
-
-### GetTotalClicked
-
-`func (o *ContactActivity) GetTotalClicked() int32`
-
-GetTotalClicked returns the TotalClicked field if non-nil, zero value otherwise.
-
-### GetTotalClickedOk
-
-`func (o *ContactActivity) GetTotalClickedOk() (*int32, bool)`
-
-GetTotalClickedOk returns a tuple with the TotalClicked field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetTotalClicked
-
-`func (o *ContactActivity) SetTotalClicked(v int32)`
-
-SetTotalClicked sets TotalClicked field to given value.
-
-### HasTotalClicked
-
-`func (o *ContactActivity) HasTotalClicked() bool`
-
-HasTotalClicked returns a boolean if a field has been set.
 
 ### GetTotalFailed
 
@@ -129,11 +74,46 @@ and a boolean to check if the value has been set.
 
 SetTotalFailed sets TotalFailed field to given value.
 
-### HasTotalFailed
 
-`func (o *ContactActivity) HasTotalFailed() bool`
+### GetTotalOpened
 
-HasTotalFailed returns a boolean if a field has been set.
+`func (o *ContactActivity) GetTotalOpened() int32`
+
+GetTotalOpened returns the TotalOpened field if non-nil, zero value otherwise.
+
+### GetTotalOpenedOk
+
+`func (o *ContactActivity) GetTotalOpenedOk() (*int32, bool)`
+
+GetTotalOpenedOk returns a tuple with the TotalOpened field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalOpened
+
+`func (o *ContactActivity) SetTotalOpened(v int32)`
+
+SetTotalOpened sets TotalOpened field to given value.
+
+
+### GetTotalClicked
+
+`func (o *ContactActivity) GetTotalClicked() int32`
+
+GetTotalClicked returns the TotalClicked field if non-nil, zero value otherwise.
+
+### GetTotalClickedOk
+
+`func (o *ContactActivity) GetTotalClickedOk() (*int32, bool)`
+
+GetTotalClickedOk returns a tuple with the TotalClicked field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetTotalClicked
+
+`func (o *ContactActivity) SetTotalClicked(v int32)`
+
+SetTotalClicked sets TotalClicked field to given value.
+
 
 ### GetLastSent
 
