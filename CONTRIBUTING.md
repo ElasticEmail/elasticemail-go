@@ -18,7 +18,7 @@ If you're not sure whether something is generated, open an issue first and ask.
 
 Search [existing issues](https://github.com/ElasticEmail/elasticemail-go/issues) first. If nothing matches, open a new issue using the **Bug report** template and include:
 
-- SDK version (from your `go.mod`, e.g. `github.com/elasticemail/elasticemail-go/v4 v4.2.0`)
+- SDK version (from your `go.mod`, e.g. `github.com/elasticemail/elasticemail-go/v5 v5.0.0`)
 - Go version (`go version`) and OS
 - The API method you called and a minimal code sample
 - The full error, the HTTP status code (`httpRes.StatusCode`) and the response body (`GenericOpenAPIError.Body()`)

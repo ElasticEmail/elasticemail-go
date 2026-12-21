@@ -2,12 +2,12 @@
 
 ## Supported versions
 
-Security fixes are released for the latest published version of the [`github.com/elasticemail/elasticemail-go/v4`](https://pkg.go.dev/github.com/elasticemail/elasticemail-go/v4) Go module. Please upgrade to the latest version before reporting an issue.
+Security fixes are released for the latest published version of the [`github.com/elasticemail/elasticemail-go/v5`](https://pkg.go.dev/github.com/elasticemail/elasticemail-go/v5) Go module. Please upgrade to the latest version before reporting an issue.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 4.2.x   | :white_check_mark: |
-| < 4.2   | :x:                |
+| 5.0.x   | :white_check_mark: |
+| < 5.0   | :x:                |
 
 ## Reporting a vulnerability
 
